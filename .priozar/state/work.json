@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 542,
-  "updatedAt": "2026-11-23T01:35:13.683Z",
+  "revision": 545,
+  "updatedAt": "2026-11-23T01:44:40.281Z",
   "data": {
     "features": [
       {
@@ -2328,10 +2328,10 @@
       {
         "name": "Rename the North Star file once its artifact is approved and superseded",
         "description": "docs/planning/0.26/AUTOFORGE_FRAMEWORK_NORTH_STAR.md is the registered draft artifact artifact.autoforge-framework-north-star. Only approved artifacts can be superseded, and approval is a human decision. After the maintainer approves it (priozar artifact approve <id> --by <actor>), supersede it with an entry pointing at PRIOZAR_FRAMEWORK_NORTH_STAR.md, git mv the file, and update the links in README.md, docs/README.md and the 0.26 planning docs.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-11-22T20:48:42.893Z",
-        "updatedAt": "2026-11-22T20:48:42.893Z",
+        "updatedAt": "2026-11-23T01:44:40.168Z",
         "id": "task.rename-the-north-star-file-once-its-artifact-is-approved-and-superseded",
         "phaseId": "phase.live-docs-ci-and-urls",
         "scope": {
@@ -3642,6 +3642,23 @@
           "include": [
             "src/commands/migrate.ts",
             "src/commands/contract.ts",
+            "test/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Work scope globs for .autoforge do not match a migrated .priozar directory",
+        "description": "The North Star task includes .autoforge/artifacts/**, and after the migration check --path .priozar/artifacts/registry.json reports it outside active work scope. Scope matching should apply mapLegacyStatePath, or existing work items should be rewritten by migrate brand.",
+        "status": "planned",
+        "pauseReason": null,
+        "createdAt": "2026-11-23T01:44:39.232Z",
+        "updatedAt": "2026-11-23T01:44:39.232Z",
+        "id": "issue.work-scope-globs-for-autoforge-do-not-match-a-migrated-priozar-directory",
+        "scope": {
+          "include": [
+            "src/guardrails/**",
+            "src/migrations/**",
             "test/**"
           ],
           "exclude": []

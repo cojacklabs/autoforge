@@ -6,7 +6,7 @@
       "id": "artifact.autoforge-framework-north-star",
       "kind": "architecture",
       "title": "AutoForge Framework North Star",
-      "status": "draft",
+      "status": "superseded",
       "agentId": "codex",
       "workId": "issue.make-the-autoforge-artifact-registry-the-default-for-agent-produced-planning",
       "createdAt": "2026-09-14T01:56:41.482Z",
@@ -18,8 +18,31 @@
         "type": "reference",
         "path": "docs/planning/0.26/AUTOFORGE_FRAMEWORK_NORTH_STAR.md"
       },
-      "approval": null,
+      "approval": {
+        "approvedBy": "Colton Jackson",
+        "approvedAt": "2026-11-23T01:35:24.107Z"
+      },
       "supersedes": null
+    },
+    {
+      "schemaVersion": "1",
+      "id": "artifact.priozar-framework-north-star",
+      "kind": "architecture",
+      "title": "Priozar Framework North Star",
+      "status": "draft",
+      "agentId": "claude",
+      "workId": "task.rename-the-north-star-file-once-its-artifact-is-approved-and-superseded",
+      "createdAt": "2026-11-23T01:35:33.863Z",
+      "sourceRevision": {
+        "gitHead": "8a54dbd7e5cc9ff78c20969ff7f23907fee9a8ed",
+        "dirtyFingerprint": null
+      },
+      "content": {
+        "type": "reference",
+        "path": "docs/planning/0.26/PRIOZAR_FRAMEWORK_NORTH_STAR.md"
+      },
+      "approval": null,
+      "supersedes": "artifact.autoforge-framework-north-star"
     }
   ]
 }

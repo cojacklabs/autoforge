@@ -12,7 +12,7 @@ Reviewed: 2026-08-26
 > and project projections remain relevant framework concepts. First-party model
 > execution, Agent UX, hosted AI operation, and provider ownership are no
 > longer AutoForge product responsibilities. Read this document through the
-> [AutoForge Framework North-Star](./AUTOFORGE_FRAMEWORK_NORTH_STAR.md).
+> [AutoForge Framework North-Star](./PRIOZAR_FRAMEWORK_NORTH_STAR.md).
 
 This document adopts useful product and orchestration concepts observed in the
 separately developed `AutoForgeAI/autoforge` project into CoJack Labs

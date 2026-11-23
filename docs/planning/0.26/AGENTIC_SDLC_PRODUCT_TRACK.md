@@ -8,7 +8,7 @@ Source concept: [`dev/AutoForge_Agentic_SDLC_Automation_Strategy.md`](../../../d
 > to the future CoJack Labs AI portfolio. AutoForge retains only the reusable
 > project-intelligence, governance, orchestration, handoff, and validation
 > contracts described by the
-> [AutoForge Framework North-Star](./AUTOFORGE_FRAMEWORK_NORTH_STAR.md).
+> [AutoForge Framework North-Star](./PRIOZAR_FRAMEWORK_NORTH_STAR.md).
 
 ## Purpose
 

@@ -60,7 +60,7 @@ to its own approval gates.
 
 ## Current Framework North-Star
 
-- [Priozar Framework North-Star](planning/0.26/AUTOFORGE_FRAMEWORK_NORTH_STAR.md)
+- [Priozar Framework North-Star](planning/0.26/PRIOZAR_FRAMEWORK_NORTH_STAR.md)
 - [Priozar Framework Roadmap](planning/0.26/PRIOZAR_FRAMEWORK_ROADMAP.md)
 - [Forger Brand and Compatibility Migration](planning/0.26/FORGER_BRAND_AND_COMPATIBILITY_MIGRATION.md)
 - [Forger Identity Verification](planning/0.26/FORGER_IDENTITY_VERIFICATION.md)

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 190,
-  "updatedAt": "2026-11-23T01:35:13.075Z",
+  "revision": 191,
+  "updatedAt": "2026-11-23T01:44:39.734Z",
   "data": {
     "decisions": [
       {
@@ -4689,6 +4689,28 @@
         "kind": "bugfix",
         "createdAt": "2026-11-23T01:35:13.040Z",
         "updatedAt": "2026-11-23T01:35:13.040Z"
+      },
+      {
+        "id": "decision.approved-and-superseded-the-north-star-artifact-and-renamed-the-file-to-priozar",
+        "statement": "Approved and superseded the North Star artifact, and renamed the file to PRIOZAR_FRAMEWORK_NORTH_STAR.md",
+        "reasoning": "You approved artifact.autoforge-framework-north-star. It is now superseded by artifact.priozar-framework-north-star, which points at the renamed file. Links in README.md, docs/README.md and three 0.26 planning docs were updated and none are broken. I corrected a placeholder dirtyFingerprint to null, which is what the CLI records.",
+        "consequences": [
+          "The new artifact is still a draft and needs its own approval from you. The release checklist still lists the rename as open and needs a tick. Work scope globs for .autoforge do not match .priozar (issue filed)."
+        ],
+        "scope": [
+          "docs"
+        ],
+        "keywords": [
+          "north-star"
+        ],
+        "relatedWork": [
+          "task.rename-the-north-star-file-once-its-artifact-is-approved-and-superseded"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-11-23T01:44:39.702Z",
+        "updatedAt": "2026-11-23T01:44:39.702Z"
       }
     ]
   }

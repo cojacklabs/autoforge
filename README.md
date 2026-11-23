@@ -226,7 +226,7 @@ See [Local Provider Credentials](docs/LOCAL_PROVIDER_CREDENTIALS.md).
 Start with [docs/README.md](docs/README.md). It identifies current operational
 guides, v0.25 release material, specialist references, and historical documents.
 The authoritative product boundary is the
-[Priozar Framework North-Star](docs/planning/0.26/AUTOFORGE_FRAMEWORK_NORTH_STAR.md).
+[Priozar Framework North-Star](docs/planning/0.26/PRIOZAR_FRAMEWORK_NORTH_STAR.md).
 The installed command remains the final authority for syntax:
 
 ```bash
