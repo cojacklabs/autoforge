@@ -1,6 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
+import { mapLegacyStatePath } from "../core/state-directory.js";
 
 const timestampSchema = z.string().datetime({ offset: true });
 
@@ -55,7 +56,10 @@ export class ValidationEvidenceStore {
   private readonly filePath: string;
 
   constructor(projectRoot: string, relativePath = DEFAULT_EVIDENCE_PATH) {
-    this.filePath = path.resolve(projectRoot, relativePath);
+    this.filePath = path.resolve(
+      projectRoot,
+      mapLegacyStatePath(path.resolve(projectRoot), relativePath),
+    );
   }
 
   async read(): Promise<ValidationEvidenceState> {

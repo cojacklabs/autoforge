@@ -1,5 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { mapLegacyStatePath } from "../core/state-directory.js";
 
 export interface ProjectInventory {
   root: string;
@@ -21,13 +22,18 @@ export async function inspectProjectSummary(
   projectRoot: string,
 ): Promise<ProjectSummary> {
   const root = path.resolve(projectRoot);
-  const work = await readJson(path.join(root, ".autoforge/state/work.json"));
+  const work = await readJson(
+    path.join(root, mapLegacyStatePath(root, ".autoforge/state/work.json")),
+  );
   const decisions = await readJson(
-    path.join(root, ".autoforge/state/decisions.json"),
+    path.join(
+      root,
+      mapLegacyStatePath(root, ".autoforge/state/decisions.json"),
+    ),
   );
   const inventory = await inspectProjectInventory(root);
   const designInventory = await countFiles(
-    path.join(root, ".autoforge/specifications"),
+    path.join(root, mapLegacyStatePath(root, ".autoforge/specifications")),
   );
   return {
     activeWork:

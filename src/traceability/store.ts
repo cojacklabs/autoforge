@@ -7,6 +7,7 @@ import {
   type TraceGraph,
   type TraceLink,
 } from "./schemas.js";
+import { mapLegacyStatePath } from "../core/state-directory.js";
 
 export const DEFAULT_TRACE_PATH = ".autoforge/traceability/links.json";
 
@@ -14,7 +15,10 @@ export class TraceabilityStore {
   private readonly filePath: string;
 
   constructor(projectRoot: string, relativePath = DEFAULT_TRACE_PATH) {
-    this.filePath = path.resolve(projectRoot, relativePath);
+    this.filePath = path.resolve(
+      projectRoot,
+      mapLegacyStatePath(path.resolve(projectRoot), relativePath),
+    );
   }
 
   async read(): Promise<TraceGraph> {

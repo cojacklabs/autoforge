@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 539,
-  "updatedAt": "2026-11-23T01:19:46.317Z",
+  "revision": 542,
+  "updatedAt": "2026-11-23T01:35:13.683Z",
   "data": {
     "features": [
       {
@@ -2414,6 +2414,29 @@
         "scope": {
           "include": [
             ".priozar/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Make every state store follow the migrated .priozar directory",
+        "description": "After migrating this repo, artifact list shows no artifacts: src/artifacts/store.ts resolves .autoforge/artifacts/registry.json with plain path.resolve, so it misses .priozar. The same bypass exists in quality/evidence, traceability/store, workflows/agent-handoff-store, twin/store, planning/store and workspace/inventory. Route them through mapLegacyStatePath, and add a regression test that exercises each store on a .priozar project.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-11-23T01:27:07.085Z",
+        "updatedAt": "2026-11-23T01:35:13.562Z",
+        "id": "task.make-every-state-store-follow-the-migrated-priozar-directory",
+        "phaseId": "phase.repository-state-migration",
+        "scope": {
+          "include": [
+            "src/artifacts/store.ts",
+            "src/quality/evidence.ts",
+            "src/traceability/store.ts",
+            "src/workflows/agent-handoff-store.ts",
+            "src/twin/store.ts",
+            "src/planning/store.ts",
+            "src/workspace/inventory.ts",
+            "test/**"
           ],
           "exclude": []
         }

@@ -1,6 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { twinProjectionSchema, type TwinProjection } from "./schemas.js";
+import { mapLegacyStatePath } from "../core/state-directory.js";
 
 export const DEFAULT_TWIN_PATH = ".autoforge/twin/projection.json";
 
@@ -8,7 +9,10 @@ export class TwinProjectionStore {
   private readonly filePath: string;
 
   constructor(projectRoot: string, relativePath = DEFAULT_TWIN_PATH) {
-    this.filePath = path.resolve(projectRoot, relativePath);
+    this.filePath = path.resolve(
+      projectRoot,
+      mapLegacyStatePath(path.resolve(projectRoot), relativePath),
+    );
   }
 
   async read(): Promise<TwinProjection | null> {

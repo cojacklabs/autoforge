@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 189,
-  "updatedAt": "2026-11-23T01:19:35.411Z",
+  "revision": 190,
+  "updatedAt": "2026-11-23T01:35:13.075Z",
   "data": {
     "decisions": [
       {
@@ -4667,6 +4667,28 @@
         "kind": "feature-note",
         "createdAt": "2026-11-23T01:19:35.368Z",
         "updatedAt": "2026-11-23T01:19:35.368Z"
+      },
+      {
+        "id": "decision.seven-state-stores-now-follow-the-active-state-directory-through-maplegacystatep",
+        "statement": "Seven state stores now follow the active state directory through mapLegacyStatePath",
+        "reasoning": "After migrating this repo, artifact list returned nothing because the artifact store used path.resolve on a .autoforge constant. The evidence, traceability, twin, handoff and planning stores and the workspace inventory had the same bypass, and a stale build wrote gate evidence into a recreated .autoforge. A regression test fails without the fix and passes with it.",
+        "consequences": [
+          "artifact list shows the registry again and no store recreates .autoforge in a migrated project. dist must be rebuilt (pnpm build) after source changes before using bin/priozar.js."
+        ],
+        "scope": [
+          "state"
+        ],
+        "keywords": [
+          "stores"
+        ],
+        "relatedWork": [
+          "task.make-every-state-store-follow-the-migrated-priozar-directory"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "bugfix",
+        "createdAt": "2026-11-23T01:35:13.040Z",
+        "updatedAt": "2026-11-23T01:35:13.040Z"
       }
     ]
   }
