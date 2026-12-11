@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 191,
-  "updatedAt": "2026-11-23T01:44:39.734Z",
+  "revision": 192,
+  "updatedAt": "2026-12-11T03:21:46.166Z",
   "data": {
     "decisions": [
       {
@@ -4711,6 +4711,26 @@
         "kind": "feature-note",
         "createdAt": "2026-11-23T01:44:39.702Z",
         "updatedAt": "2026-11-23T01:44:39.702Z"
+      },
+      {
+        "id": "decision.keep-only-main-and-dev-the-global-cli-is-now-a-link-to-this-checkout",
+        "statement": "Keep only main and dev; the global CLI is now a link to this checkout",
+        "reasoning": "The owner asked for two branches. feature/hybrid-sqlite-storage-boundary and main were already contained in dev, so the feature branch was deleted locally and on origin. The excluded TUI branch had 4 unique commits plus uncommitted tab completion, preserved in the local tag archive/tui-slash-commands before the branch was deleted. The global autoforge 0.25.3 could not read .priozar, so it was replaced with a pnpm link to this checkout.",
+        "consequences": [
+          "priozar and autoforge run whatever is built in dist/ here, for every project on this machine. Roll back with: pnpm remove -g @cojacklabs/priozar && pnpm add -g @cojacklabs/autoforge@0.25.3"
+        ],
+        "scope": [
+          "repository"
+        ],
+        "keywords": [
+          "branches"
+        ],
+        "relatedWork": [],
+        "supersedes": null,
+        "status": "active",
+        "kind": "architecture",
+        "createdAt": "2026-12-11T03:21:46.124Z",
+        "updatedAt": "2026-12-11T03:21:46.124Z"
       }
     ]
   }
