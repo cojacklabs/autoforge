@@ -11,7 +11,7 @@ Related: [Priozar Brand Migration Guide](PRIOZAR_BRAND_MIGRATION_GUIDE.md).
 
 - [ ] The release changeset and versions are merged
       (`task.add-the-release-changeset-and-versions-for-the-priozar-package-rename`).
-- [ ] The init/attach default is decided and, if switching to `.priozar`, merged
+- [x] The init/attach default is decided and merged: new projects create `.priozar`
       (`task.switch-init-and-attach-to-create-priozar-at-release`).
 - [ ] Naming, trademark and domain review are complete. The README does not
       claim they are; do not announce the name until they are.

@@ -27,8 +27,10 @@ AutoForge is now Priozar. The `autoforge` command, `.autoforge/` state and
 - Project state is read from `.priozar/` first, falling back to `.autoforge/`.
   `priozar migrate brand` moves a project with a recoverable backup, mirrors the
   `.gitignore` rules and validates the copy before removing the old directory.
-  New projects still create `.autoforge/` until the default is switched at
-  release.
+  `priozar init` and `priozar attach` now create `.priozar/` for new projects;
+  a project that only has `.autoforge/` keeps working until it is migrated.
+  AutoForge 0.25.x cannot read a `.priozar/` project, so upgrade every machine
+  that works on one before creating or migrating it.
 - `PRIOZAR_*` environment variables take precedence over `AUTOFORGE_*`.
   `priozar.config.json` is read before `autoforge.config.json`. The protocol and
   SDK keep their AutoForge identifiers as deprecated aliases.

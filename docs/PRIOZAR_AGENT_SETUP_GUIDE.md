@@ -26,7 +26,7 @@ resumes after a handoff, or continues after Priozar is updated.
    priozar --project "$PWD" recap
    ```
 
-If `.autoforge/` is absent, run `priozar attach "$PWD"`. `attach` both
+If neither `.priozar/` nor the legacy `.autoforge/` exists, run `priozar attach "$PWD"`. `attach` both
 initializes the repository and registers it in the machine-wide workspace. Do
 not use `init` unless the human deliberately wants local-only state.
 

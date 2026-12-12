@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 575,
-  "updatedAt": "2026-12-12T04:29:03.510Z",
+  "revision": 578,
+  "updatedAt": "2026-12-12T04:31:55.043Z",
   "data": {
     "features": [
       {
@@ -2514,6 +2514,26 @@
             "src/specifications/store.ts",
             "src/context/store.ts",
             "test/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Update docs and changelogs for the .priozar default",
+        "description": "README, the Agent Setup Guide, the root CHANGELOG and the three generated package changelogs still say new projects create .autoforge. Correct them now that init and attach create .priozar, and record the switch in the release checklist.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T04:29:14.548Z",
+        "updatedAt": "2026-12-12T04:31:54.921Z",
+        "id": "task.update-docs-and-changelogs-for-the-priozar-default",
+        "phaseId": "phase.external-release-preparation",
+        "scope": {
+          "include": [
+            "README.md",
+            "CHANGELOG.md",
+            "packages/*/CHANGELOG.md",
+            "docs/PRIOZAR_AGENT_SETUP_GUIDE.md",
+            "docs/PRIOZAR_RELEASE_CHECKLIST.md"
           ],
           "exclude": []
         }

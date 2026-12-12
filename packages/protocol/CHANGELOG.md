@@ -11,4 +11,4 @@
   - Project state is read from `.priozar/` first, with `.autoforge/` as a fallback. `priozar migrate brand` moves a project with a recoverable backup.
   - `PRIOZAR_*` environment variables take precedence over `AUTOFORGE_*`. The protocol and SDK keep their AutoForge identifiers as deprecated aliases.
   - `priozar.config.json` is read first, falling back to `autoforge.config.json`.
-  - New projects still create `.autoforge/` until the Priozar release flips the default.
+  - `priozar init` and `priozar attach` create `.priozar/` for new projects. A project that only has `.autoforge/` keeps working until it is migrated.

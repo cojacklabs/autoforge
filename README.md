@@ -57,7 +57,7 @@ priozar --project "$PWD" doctor
 priozar projects list
 ```
 
-`attach` initializes local `.autoforge/` state and registers the Git repository
+`attach` initializes local `.priozar/` state and registers the Git repository
 root globally. A nested path still attaches the whole repository. Use
 `priozar init` only for an intentionally local-only environment such as a
 disposable CI container.

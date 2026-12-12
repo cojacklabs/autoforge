@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 200,
-  "updatedAt": "2026-12-12T04:29:02.737Z",
+  "revision": 201,
+  "updatedAt": "2026-12-12T04:31:54.395Z",
   "data": {
     "decisions": [
       {
@@ -4907,6 +4907,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T04:29:02.706Z",
         "updatedAt": "2026-12-12T04:29:02.706Z"
+      },
+      {
+        "id": "decision.docs-and-changelogs-now-say-new-projects-create-priozar",
+        "statement": "Docs and changelogs now say new projects create .priozar",
+        "reasoning": "README, the Agent Setup Guide, the root changelog and the generated package changelogs said new projects still create .autoforge, which stopped being true with the init/attach switch. The root changelog also warns that AutoForge 0.25.x cannot read a .priozar project.",
+        "consequences": [
+          "Release notes match the shipped behavior."
+        ],
+        "scope": [
+          "docs"
+        ],
+        "keywords": [
+          "changelog"
+        ],
+        "relatedWork": [
+          "task.update-docs-and-changelogs-for-the-priozar-default"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T04:31:54.361Z",
+        "updatedAt": "2026-12-12T04:31:54.361Z"
       }
     ]
   }
