@@ -172,14 +172,11 @@ describe("bundled foundation CLI", () => {
       stdout: expect.stringContaining("Initialized Priozar"),
     });
     const config = JSON.parse(
-      await readFile(
-        path.join(projectRoot, ".autoforge", "config.json"),
-        "utf8",
-      ),
+      await readFile(path.join(projectRoot, ".priozar", "config.json"), "utf8"),
     );
     const metadata = JSON.parse(
       await readFile(
-        path.join(projectRoot, ".autoforge", "state", "metadata.json"),
+        path.join(projectRoot, ".priozar", "state", "metadata.json"),
         "utf8",
       ),
     );
@@ -513,7 +510,7 @@ describe("bundled foundation CLI", () => {
   it("refuses repeated initialization without changing config", async () => {
     const projectRoot = await createProject();
     await runBundledCli(projectRoot, ["init"]);
-    const configPath = path.join(projectRoot, ".autoforge", "config.json");
+    const configPath = path.join(projectRoot, ".priozar", "config.json");
     const originalConfig = await readFile(configPath, "utf8");
 
     const repeated = await runBundledCli(projectRoot, ["init"]);
@@ -543,7 +540,7 @@ describe("bundled foundation CLI", () => {
     expect(added.stdout).toContain("Added issue issue.persist-cli-work");
     const work = JSON.parse(
       await readFile(
-        path.join(projectRoot, ".autoforge", "state", "work.json"),
+        path.join(projectRoot, ".priozar", "state", "work.json"),
         "utf8",
       ),
     );
@@ -577,13 +574,13 @@ describe("bundled foundation CLI", () => {
     expect(started.stdout).toContain("Started issue issue.start-cli-work");
     const work = JSON.parse(
       await readFile(
-        path.join(projectRoot, ".autoforge", "state", "work.json"),
+        path.join(projectRoot, ".priozar", "state", "work.json"),
         "utf8",
       ),
     );
     const session = JSON.parse(
       await readFile(
-        path.join(projectRoot, ".autoforge", "state", "session.json"),
+        path.join(projectRoot, ".priozar", "state", "session.json"),
         "utf8",
       ),
     );
@@ -663,10 +660,10 @@ describe("bundled foundation CLI", () => {
     expect(generated.stdout).toContain("issue.generate-context");
     expect(generated.stdout).toContain("## Allowed Files and Scope");
     expect(generated.stdout).toContain("`src/context/**`");
-    const currentPath = path.join(projectRoot, ".autoforge/context/current.md");
+    const currentPath = path.join(projectRoot, ".priozar/context/current.md");
     const packetPath = path.join(
       projectRoot,
-      ".autoforge/context/packets/issue.generate-context.md",
+      ".priozar/context/packets/issue.generate-context.md",
     );
     const current = await readFile(currentPath, "utf8");
     expect(current).toBe(await readFile(packetPath, "utf8"));
@@ -790,13 +787,13 @@ describe("bundled foundation CLI", () => {
     );
     const work = JSON.parse(
       await readFile(
-        path.join(projectRoot, ".autoforge", "state", "work.json"),
+        path.join(projectRoot, ".priozar", "state", "work.json"),
         "utf8",
       ),
     );
     const session = JSON.parse(
       await readFile(
-        path.join(projectRoot, ".autoforge", "state", "session.json"),
+        path.join(projectRoot, ".priozar", "state", "session.json"),
         "utf8",
       ),
     );
@@ -855,7 +852,7 @@ describe("bundled foundation CLI", () => {
     );
     const decisions = JSON.parse(
       await readFile(
-        path.join(projectRoot, ".autoforge", "state", "decisions.json"),
+        path.join(projectRoot, ".priozar", "state", "decisions.json"),
         "utf8",
       ),
     );
@@ -908,7 +905,7 @@ describe("bundled foundation CLI", () => {
     const projectRoot = await createProject();
     await runBundledCli(projectRoot, ["init"]);
     await writeFile(
-      path.join(projectRoot, ".autoforge", "config.json"),
+      path.join(projectRoot, ".priozar", "config.json"),
       "{broken",
       "utf8",
     );

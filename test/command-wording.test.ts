@@ -10,6 +10,15 @@ import { runMigrateCommand } from "../src/commands/migrate.js";
 
 const directories: string[] = [];
 
+async function createLegacyProject(): Promise<string> {
+  const projectRoot = await createProject();
+  await rename(
+    path.join(projectRoot, ".priozar"),
+    path.join(projectRoot, ".autoforge"),
+  );
+  return projectRoot;
+}
+
 async function createProject(): Promise<string> {
   const projectRoot = await mkdtemp(path.join(os.tmpdir(), "wording-"));
   directories.push(projectRoot);
@@ -28,7 +37,7 @@ afterEach(async () => {
 
 describe("command wording follows the Priozar name", () => {
   it("names priozar in the brand migration apply hint", async () => {
-    const projectRoot = await createProject();
+    const projectRoot = await createLegacyProject();
     const output = { stdout: vi.fn(), stderr: vi.fn() };
     await runMigrateCommand({
       args: ["brand", "--dry-run"],
@@ -62,12 +71,12 @@ describe("command wording follows the Priozar name", () => {
       startDirectory: projectRoot,
     });
     expect(output.stdout).toHaveBeenLastCalledWith(
-      "Generated .autoforge/agent-contract.json",
+      "Generated .priozar/agent-contract.json",
     );
 
     await rename(
-      path.join(projectRoot, ".autoforge"),
       path.join(projectRoot, ".priozar"),
+      path.join(projectRoot, ".autoforge"),
     );
     await runContractCommand({
       args: ["generate", "generic"],
@@ -75,7 +84,7 @@ describe("command wording follows the Priozar name", () => {
       startDirectory: projectRoot,
     });
     expect(output.stdout).toHaveBeenLastCalledWith(
-      "Generated .priozar/agent-contract.json",
+      "Generated .autoforge/agent-contract.json",
     );
   });
 });

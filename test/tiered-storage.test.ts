@@ -17,7 +17,7 @@ describe("tiered global storage", () => {
       const project = "/tmp/example-project";
       expect(projectStorageId(project)).toMatch(/^project\.[a-f0-9]{16}$/);
       expect(projectStorageTierPath(project, "history", home)).toContain(
-        path.join(".autoforge", "projects"),
+        path.join(".priozar", "projects"),
       );
       const store = new StorageManifestStore(project, home);
       expect(await store.read()).toBeNull();

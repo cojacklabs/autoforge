@@ -29,7 +29,7 @@ describe("FileProjectArtifactRepository", () => {
     expect(
       JSON.parse(
         await readFile(
-          path.join(root, ".autoforge/artifacts/registry.json"),
+          path.join(root, ".priozar/artifacts/registry.json"),
           "utf8",
         ),
       ),
@@ -43,7 +43,7 @@ describe("FileProjectArtifactRepository", () => {
       "Duplicate artifact id",
     );
     await repository.writeAll([artifact]);
-    const file = path.join(root, ".autoforge/artifacts/registry.json");
+    const file = path.join(root, ".priozar/artifacts/registry.json");
     await writeFile(
       file,
       JSON.stringify({

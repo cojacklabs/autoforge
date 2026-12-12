@@ -3,7 +3,7 @@ import { mkdir, open, rename, rm } from "node:fs/promises";
 import path from "node:path";
 
 import {
-  CANONICAL_AGENT_CONTEXT_PATH,
+  canonicalAgentContextPath,
   assertInitializedAgentProject,
   writeCanonicalAgentContext,
 } from "../agents/context.js";
@@ -72,7 +72,7 @@ export class ContextPacketStore {
       { temporaryId: this.temporaryId },
     );
     return {
-      currentPath: CANONICAL_AGENT_CONTEXT_PATH,
+      currentPath: canonicalAgentContextPath(this.projectRoot),
       packetPath: destination.relativePath,
     };
   }

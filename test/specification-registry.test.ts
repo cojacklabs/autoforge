@@ -72,7 +72,7 @@ describe("specification registry", () => {
         id: "architecture.system",
         updatedAt: TIMESTAMP,
       },
-      path: ".autoforge/specifications/architecture/system.md",
+      path: ".priozar/specifications/architecture/system.md",
     });
     await expect(registry.read("architecture.system")).resolves.toMatchObject({
       id: "architecture.system",

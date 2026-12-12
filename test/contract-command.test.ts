@@ -59,7 +59,7 @@ describe("contract command", () => {
     await mkdir(path.join(projectRoot, ".git"));
     await initializeProject({ projectRoot });
 
-    const configPath = path.join(projectRoot, ".autoforge", "config.json");
+    const configPath = path.join(projectRoot, ".priozar", "config.json");
     const config = JSON.parse(await readFile(configPath, "utf8"));
     config.qualityGates = [
       { id: "test", command: "pnpm", args: ["test"], timeoutMs: 120_000 },

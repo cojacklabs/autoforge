@@ -83,7 +83,7 @@ describe("generic agent adapter", () => {
     expect(first).toEqual({
       status: "delivered",
       mode: "file",
-      artifacts: [".autoforge/context/current.md"],
+      artifacts: [".priozar/context/current.md"],
       message: null,
     });
     await adapter.deliverContext(context, {

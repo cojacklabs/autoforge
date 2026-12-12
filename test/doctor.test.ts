@@ -55,7 +55,7 @@ describe("foundation doctor", () => {
         expect.objectContaining({
           id: "state-directory",
           status: "pass",
-          message: expect.stringContaining(".autoforge"),
+          message: expect.stringContaining(".priozar"),
         }),
         expect.objectContaining({ id: "config-schema", status: "pass" }),
         expect.objectContaining({ id: "metadata-schema", status: "pass" }),
@@ -79,9 +79,9 @@ describe("foundation doctor", () => {
       path.join(os.tmpdir(), "autoforge-doctor-home-"),
     );
     temporaryDirectories.push(homeDirectory);
-    await mkdir(path.join(homeDirectory, ".autoforge"), { recursive: true });
+    await mkdir(path.join(homeDirectory, ".priozar"), { recursive: true });
     await writeFile(
-      path.join(homeDirectory, ".autoforge", "config.json"),
+      path.join(homeDirectory, ".priozar", "config.json"),
       JSON.stringify({ version: "0.11.0", projects: [projectRoot] }),
     );
 
@@ -107,7 +107,7 @@ describe("foundation doctor", () => {
 
   it("reports a legacy installation without changing it", async () => {
     const projectRoot = await createProject();
-    const legacyFile = path.join(projectRoot, ".autoforge", "ai", "README.md");
+    const legacyFile = path.join(projectRoot, ".priozar", "ai", "README.md");
     await mkdir(path.dirname(legacyFile), { recursive: true });
     await writeFile(legacyFile, "legacy\n");
 
@@ -127,7 +127,7 @@ describe("foundation doctor", () => {
     const projectRoot = await createProject();
     await initializeFixture(projectRoot);
     await writeFile(
-      path.join(projectRoot, ".autoforge", "config.json"),
+      path.join(projectRoot, ".priozar", "config.json"),
       "{broken",
     );
 
@@ -142,7 +142,7 @@ describe("foundation doctor", () => {
   it("reports missing or malformed kernel state", async () => {
     const projectRoot = await createProject();
     await initializeFixture(projectRoot);
-    await rm(path.join(projectRoot, ".autoforge", "state", "work.json"));
+    await rm(path.join(projectRoot, ".priozar", "state", "work.json"));
 
     const missing = await runDoctor({ startDirectory: projectRoot });
     expect(missing.healthy).toBe(false);
@@ -153,7 +153,7 @@ describe("foundation doctor", () => {
     const malformedRoot = await createProject();
     await initializeFixture(malformedRoot);
     await writeFile(
-      path.join(malformedRoot, ".autoforge", "state", "session.json"),
+      path.join(malformedRoot, ".priozar", "state", "session.json"),
       "{broken",
     );
     const malformed = await runDoctor({ startDirectory: malformedRoot });
@@ -166,7 +166,7 @@ describe("foundation doctor", () => {
   it("reports missing or malformed decision state", async () => {
     const missingRoot = await createProject();
     await initializeFixture(missingRoot);
-    await rm(path.join(missingRoot, ".autoforge", "state", "decisions.json"));
+    await rm(path.join(missingRoot, ".priozar", "state", "decisions.json"));
 
     const missing = await runDoctor({ startDirectory: missingRoot });
     expect(missing.healthy).toBe(false);
@@ -177,7 +177,7 @@ describe("foundation doctor", () => {
     const malformedRoot = await createProject();
     await initializeFixture(malformedRoot);
     await writeFile(
-      path.join(malformedRoot, ".autoforge", "state", "decisions.json"),
+      path.join(malformedRoot, ".priozar", "state", "decisions.json"),
       JSON.stringify({
         schemaVersion: 1,
         revision: 0,

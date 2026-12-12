@@ -71,7 +71,7 @@ describe("bootstrap inspection", () => {
       path.join(os.tmpdir(), "autoforge-bootstrap-"),
     );
     directories.push(project);
-    await mkdir(path.join(project, ".autoforge"));
+    await mkdir(path.join(project, ".priozar"));
 
     await expect(inspectBootstrap(project)).resolves.toMatchObject({
       marker: "autoforge",
@@ -85,13 +85,13 @@ describe("bootstrap inspection", () => {
       path.join(os.tmpdir(), "autoforge-bootstrap-"),
     );
     directories.push(project);
-    await mkdir(path.join(project, ".autoforge", "ai"), { recursive: true });
+    await mkdir(path.join(project, ".priozar", "ai"), { recursive: true });
     await writeFile(
-      path.join(project, ".autoforge", "package.json"),
+      path.join(project, ".priozar", "package.json"),
       JSON.stringify({ name: "@cojacklabs/autoforge", version: "0.6.2" }),
     );
     await writeFile(
-      path.join(project, ".autoforge", "ai", "README.md"),
+      path.join(project, ".priozar", "ai", "README.md"),
       "legacy",
     );
 
@@ -111,7 +111,7 @@ describe("bootstrap inspection", () => {
     const manifestPath = await scaffoldBootstrapManifest(project);
 
     expect(manifestPath).toBe(
-      path.join(project, ".autoforge", "bootstrap", "manifest.json"),
+      path.join(project, ".priozar", "bootstrap", "manifest.json"),
     );
     await expect(readFile(manifestPath, "utf8")).resolves.toContain(
       '"id": "vision"',

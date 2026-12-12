@@ -80,11 +80,11 @@ describe("Codex agent adapter", () => {
     ).resolves.toEqual({
       status: "delivered",
       mode: "repository-instructions",
-      artifacts: ["AGENTS.md", ".autoforge/context/current.md"],
+      artifacts: ["AGENTS.md", ".priozar/context/current.md"],
       message: null,
     });
     await expect(
-      readFile(path.join(projectRoot, ".autoforge/context/current.md"), "utf8"),
+      readFile(path.join(projectRoot, ".priozar/context/current.md"), "utf8"),
     ).resolves.toBe("# Codex packet\n\nUse scoped guidance.\n");
     await expect(
       new AgentRegistry([new GenericAgentAdapter(), codex]).resolve({

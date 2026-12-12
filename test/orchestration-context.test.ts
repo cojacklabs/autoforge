@@ -67,7 +67,7 @@ describe("orchestration assignment context", () => {
         },
       ],
     });
-    const configPath = path.join(projectRoot, ".autoforge", "config.json");
+    const configPath = path.join(projectRoot, ".priozar", "config.json");
     const config = JSON.parse(await readFile(configPath, "utf8")) as Record<
       string,
       unknown

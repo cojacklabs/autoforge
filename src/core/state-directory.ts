@@ -7,9 +7,9 @@ import { FRAMEWORK_IDENTITY, type StateDirectory } from "./vocabularies.js";
  * Resolves which framework state directory a base directory uses.
  *
  * During the AutoForge to Priozar compatibility window both names are valid.
- * The canonical `.priozar` directory wins when present; otherwise the legacy
- * `.autoforge` name is used, including when neither exists yet so that new
- * state keeps landing where the installed CLI already reads it.
+ * The canonical `.priozar` directory wins when present, a project that only
+ * has the legacy `.autoforge` directory keeps using it, and a directory with
+ * neither resolves to `.priozar` so new state lands under the Priozar name.
  *
  * The check is synchronous and cheap because it runs while building default
  * store paths, where callers cannot await.
@@ -18,9 +18,11 @@ export function resolveStateDirectoryName(
   baseDirectory: string,
 ): StateDirectory {
   const canonical = FRAMEWORK_IDENTITY.successor.stateDirectory;
-  return existsSync(path.join(baseDirectory, canonical))
-    ? canonical
-    : FRAMEWORK_IDENTITY.current.stateDirectory;
+  const legacy = FRAMEWORK_IDENTITY.current.stateDirectory;
+  if (existsSync(path.join(baseDirectory, canonical))) {
+    return canonical;
+  }
+  return existsSync(path.join(baseDirectory, legacy)) ? legacy : canonical;
 }
 
 /** Absolute path of the active state directory under `baseDirectory`. */

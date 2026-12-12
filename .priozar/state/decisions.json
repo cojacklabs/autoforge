@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 197,
-  "updatedAt": "2026-12-12T03:48:03.247Z",
+  "revision": 200,
+  "updatedAt": "2026-12-12T04:29:02.737Z",
   "data": {
     "decisions": [
       {
@@ -4841,6 +4841,72 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T03:48:03.222Z",
         "updatedAt": "2026-12-12T03:48:03.222Z"
+      },
+      {
+        "id": "decision.init-and-attach-now-create-priozar-a-legacy-0-6-migration-still-publishes-under",
+        "statement": "init and attach now create .priozar; a legacy 0.6 migration still publishes under the project's existing .autoforge name",
+        "reasoning": "You asked for the switch for the 0.26.0 release. initializeProject uses the successor state directory and its lock and staging names. A project that already has .autoforge is refused instead of getting a second directory (tested). The 0.6 to 0.7 legacy migration stages with init and now publishes whichever directory staging produced under the legacy name, so migrate brand remains the single step that moves a project to .priozar.",
+        "consequences": [
+          "New projects are readable only by Priozar 0.26+ and the autoforge alias from this build; the old autoforge 0.25.3 cannot read them. About 40 test files were updated, eight CLI integration tests among them."
+        ],
+        "scope": [
+          "init"
+        ],
+        "keywords": [
+          "priozar-default"
+        ],
+        "relatedWork": [
+          "task.switch-init-and-attach-to-create-priozar-at-release"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T04:28:58.227Z",
+        "updatedAt": "2026-12-12T04:28:58.227Z"
+      },
+      {
+        "id": "decision.the-state-directory-resolves-to-priozar-when-neither-directory-exists",
+        "statement": "The state directory resolves to .priozar when neither directory exists",
+        "reasoning": "Unwritten defaults previously fell back to .autoforge, so a new project would have mixed names. Resolution is now: .priozar if present, else .autoforge if present, else .priozar. Covered by test/state-directory.test.ts.",
+        "consequences": [
+          "Constants written as .autoforge/... map to .priozar/... in new projects and stay .autoforge/... in unmigrated ones."
+        ],
+        "scope": [
+          "state"
+        ],
+        "keywords": [
+          "resolver"
+        ],
+        "relatedWork": [
+          "task.default-the-state-directory-to-priozar-when-none-exists"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T04:29:00.476Z",
+        "updatedAt": "2026-12-12T04:29:00.476Z"
+      },
+      {
+        "id": "decision.agent-instruction-text-and-store-results-name-the-project-s-real-state-directory",
+        "statement": "Agent instruction text and store results name the project's real state directory",
+        "reasoning": "Instruction blocks for claude, codex, cursor, gemini, antigravity and grok were module constants that always said .autoforge/context/current.md. They are now built per project from canonicalAgentContextPath, so a new or migrated project is told .priozar and an unmigrated one keeps .autoforge. The specification and context-packet stores return the resolved relative path. New tests cover new, legacy and packet cases.",
+        "consequences": [
+          "Agents never receive a path that does not exist, in either layout. Existing blocks written with the old text show as outdated and are rewritten on next setup."
+        ],
+        "scope": [
+          "agents"
+        ],
+        "keywords": [
+          "instruction-paths"
+        ],
+        "relatedWork": [
+          "task.report-and-reference-the-real-state-directory-in-agent-instructions-and-store-results"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T04:29:02.706Z",
+        "updatedAt": "2026-12-12T04:29:02.706Z"
       }
     ]
   }

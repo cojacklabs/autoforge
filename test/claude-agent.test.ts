@@ -52,7 +52,7 @@ describe("Claude agent adapter", () => {
     });
     const instructions = await readFile(instructionsPath, "utf8");
     expect(instructions).toContain("Keep this section.");
-    expect(instructions).toContain(".autoforge/context/current.md");
+    expect(instructions).toContain(".priozar/context/current.md");
     expect(instructions.match(/priozar:claude:start/g)).toHaveLength(1);
     const settings = JSON.parse(
       await readFile(path.join(projectRoot, ".claude/settings.json"), "utf8"),
@@ -103,12 +103,12 @@ describe("Claude agent adapter", () => {
       artifacts: [
         "CLAUDE.md",
         ".claude/settings.json",
-        ".autoforge/context/current.md",
+        ".priozar/context/current.md",
       ],
       message: null,
     });
     await expect(
-      readFile(path.join(projectRoot, ".autoforge/context/current.md"), "utf8"),
+      readFile(path.join(projectRoot, ".priozar/context/current.md"), "utf8"),
     ).resolves.toBe("# Claude packet\n\nShared context.\n");
     await expect(claude.healthCheck({ projectRoot })).resolves.toMatchObject({
       status: "healthy",

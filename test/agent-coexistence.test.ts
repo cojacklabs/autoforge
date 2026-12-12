@@ -58,7 +58,7 @@ describe("agent adapter coexistence", () => {
     );
 
     await expect(
-      readFile(path.join(projectRoot, ".autoforge/context/current.md"), "utf8"),
+      readFile(path.join(projectRoot, ".priozar/context/current.md"), "utf8"),
     ).resolves.toBe("# Shared adapter context\n");
     const health = await Promise.all(
       adapters.map((adapter) => adapter.healthCheck({ projectRoot })),

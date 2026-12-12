@@ -56,6 +56,7 @@ import type { StateEnvelope } from "../state/schemas.js";
 import { AtomicStateStore } from "../state/store.js";
 import type { SessionState, WorkState } from "../work/schemas.js";
 import { resolveStateDirectoryPath } from "../core/state-directory.js";
+import { FRAMEWORK_IDENTITY } from "../core/vocabularies.js";
 
 export type InstallationStatus = "absent" | "current" | "legacy" | "partial";
 
@@ -264,12 +265,13 @@ export async function initializeProject(
   options: InitializeProjectOptions,
 ): Promise<InstallationInspection> {
   const projectRoot = path.resolve(options.projectRoot);
-  const targetDirectory = path.join(projectRoot, ".autoforge");
-  const lockPath = path.join(projectRoot, ".autoforge.init.lock");
+  const stateDirectory = FRAMEWORK_IDENTITY.successor.stateDirectory;
+  const targetDirectory = path.join(projectRoot, stateDirectory);
+  const lockPath = path.join(projectRoot, `${stateDirectory}.init.lock`);
   const temporaryId = options.temporaryId ?? randomUUID;
   const stagingDirectory = path.join(
     projectRoot,
-    `.autoforge.init-${temporaryId()}`,
+    `${stateDirectory}.init-${temporaryId()}`,
   );
   const now = options.now ?? (() => new Date());
 

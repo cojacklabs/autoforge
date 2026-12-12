@@ -152,7 +152,7 @@ describe("bootstrap command", () => {
     ).resolves.toBe(0);
     await expect(
       readFile(
-        path.join(project, ".autoforge", "bootstrap", "discovery.json"),
+        path.join(project, ".priozar", "bootstrap", "discovery.json"),
         "utf8",
       ),
     ).resolves.toContain('"approved": true');
@@ -201,7 +201,7 @@ describe("bootstrap command", () => {
     );
     await expect(
       readFile(
-        path.join(project, ".autoforge", "bootstrap", "manifest.json"),
+        path.join(project, ".priozar", "bootstrap", "manifest.json"),
         "utf8",
       ),
     ).resolves.toContain('"approvedAt"');
@@ -214,11 +214,11 @@ describe("bootstrap command", () => {
     directories.push(project);
     await mkdir(path.join(project, ".git"));
     await scaffoldBootstrapManifest(project);
-    await mkdir(path.join(project, ".autoforge", "workflows"), {
+    await mkdir(path.join(project, ".priozar", "workflows"), {
       recursive: true,
     });
     await writeFile(
-      path.join(project, ".autoforge", "workflows", "architecture-v1.json"),
+      path.join(project, ".priozar", "workflows", "architecture-v1.json"),
       JSON.stringify({
         id: "architecture-v1",
         kind: "architecture-change",
@@ -374,13 +374,13 @@ describe("bootstrap command", () => {
     ).resolves.toBe(0);
     await expect(
       readFile(
-        path.join(project, ".autoforge", "bootstrap", "vision-approvals.json"),
+        path.join(project, ".priozar", "bootstrap", "vision-approvals.json"),
         "utf8",
       ),
     ).resolves.toContain('"approved": true');
     await expect(
       readFile(
-        path.join(project, ".autoforge", "bootstrap", "manifest.json"),
+        path.join(project, ".priozar", "bootstrap", "manifest.json"),
         "utf8",
       ),
     ).resolves.toContain('"status": "approved"');
@@ -417,9 +417,9 @@ describe("bootstrap command", () => {
       path.join(os.tmpdir(), "autoforge-bootstrap-legacy-e2e-"),
     );
     directories.push(project);
-    await mkdir(path.join(project, ".autoforge", "ai"), { recursive: true });
+    await mkdir(path.join(project, ".priozar", "ai"), { recursive: true });
     await writeFile(
-      path.join(project, ".autoforge", "package.json"),
+      path.join(project, ".priozar", "package.json"),
       JSON.stringify({ name: "@cojacklabs/autoforge", version: "0.6.2" }),
     );
     const output = { stdout: vi.fn(), stderr: vi.fn() };

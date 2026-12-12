@@ -98,7 +98,7 @@ describe("check command", () => {
       expect.stringContaining("Context: refreshed"),
     );
     await expect(
-      readFile(path.join(projectRoot, ".autoforge/context/current.md"), "utf8"),
+      readFile(path.join(projectRoot, ".priozar/context/current.md"), "utf8"),
     ).resolves.toContain("issue.guard-command-edits");
   });
 
@@ -130,7 +130,7 @@ describe("check command", () => {
       output: output(),
       startDirectory: projectRoot,
     });
-    const currentPath = path.join(projectRoot, ".autoforge/context/current.md");
+    const currentPath = path.join(projectRoot, ".priozar/context/current.md");
     await writeFile(currentPath, "# stale\n", "utf8");
     const staleOutput = output();
 

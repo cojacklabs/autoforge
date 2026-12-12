@@ -120,7 +120,7 @@ describe("agent adapter filesystem safety", () => {
     const externalRoot = await createDirectory("autoforge-context-external-");
     await symlink(
       externalRoot,
-      path.join(projectRoot, ".autoforge/context"),
+      path.join(projectRoot, ".priozar/context"),
       "dir",
     );
 

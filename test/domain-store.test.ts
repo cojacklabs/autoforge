@@ -29,7 +29,7 @@ describe("domain store", () => {
         updatedAt: "2026-08-22T00:00:00Z",
       };
       const filePath = await store.save(artifact);
-      expect(filePath).toContain(".autoforge/domain/domain.json");
+      expect(filePath).toContain(".priozar/domain/domain.json");
       await expect(store.load()).resolves.toMatchObject(artifact);
     } finally {
       await rm(projectRoot, { recursive: true, force: true });

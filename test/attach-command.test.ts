@@ -44,10 +44,10 @@ describe("attach command", () => {
       runAttachCommand({ args: [project], output, homeDirectory: home }),
     ).resolves.toBe(0);
     expect(
-      await readFile(path.join(project, ".autoforge", "config.json"), "utf8"),
+      await readFile(path.join(project, ".priozar", "config.json"), "utf8"),
     ).toContain("projectId");
     expect(
-      await readFile(path.join(home, ".autoforge", "config.json"), "utf8"),
+      await readFile(path.join(home, ".priozar", "config.json"), "utf8"),
     ).toContain(project);
   });
 
@@ -68,11 +68,11 @@ describe("attach command", () => {
       runAttachCommand({ args: [nested], output, homeDirectory: home }),
     ).resolves.toBe(0);
     await expect(
-      access(path.join(project, ".autoforge")),
+      access(path.join(project, ".priozar")),
     ).resolves.toBeUndefined();
-    await expect(access(path.join(nested, ".autoforge"))).rejects.toThrow();
+    await expect(access(path.join(nested, ".priozar"))).rejects.toThrow();
     expect(
-      await readFile(path.join(home, ".autoforge", "config.json"), "utf8"),
+      await readFile(path.join(home, ".priozar", "config.json"), "utf8"),
     ).toContain(project);
   });
 
@@ -103,8 +103,8 @@ describe("attach command", () => {
       actions: ["initialize", "register"],
       conflicts: [],
     });
-    await expect(access(path.join(project, ".autoforge"))).rejects.toThrow();
-    await expect(access(path.join(home, ".autoforge"))).rejects.toThrow();
+    await expect(access(path.join(project, ".priozar"))).rejects.toThrow();
+    await expect(access(path.join(home, ".priozar"))).rejects.toThrow();
   });
 
   it("uses the exact supplied directory outside Git", async () => {

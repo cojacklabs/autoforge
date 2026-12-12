@@ -62,9 +62,9 @@ describe("Gemini and Antigravity agent adapter", () => {
       "utf8",
     );
     expect(geminiInstructions).toContain("Keep this section.");
-    expect(geminiInstructions).toContain("@./.autoforge/context/current.md");
+    expect(geminiInstructions).toContain("@./.priozar/context/current.md");
     expect(antigravityRules).toContain("Keep this rule.");
-    expect(antigravityRules).toContain(".autoforge/context/current.md");
+    expect(antigravityRules).toContain(".priozar/context/current.md");
   });
 
   it("delivers the shared artifact and wins fallback resolution", async () => {
@@ -91,12 +91,12 @@ describe("Gemini and Antigravity agent adapter", () => {
       artifacts: [
         "GEMINI.md",
         ".agents/rules/autoforge.md",
-        ".autoforge/context/current.md",
+        ".priozar/context/current.md",
       ],
       message: null,
     });
     await expect(
-      readFile(path.join(projectRoot, ".autoforge/context/current.md"), "utf8"),
+      readFile(path.join(projectRoot, ".priozar/context/current.md"), "utf8"),
     ).resolves.toBe("# Gemini packet\n\nShared context.\n");
     await expect(
       new AgentRegistry([generic, gemini]).resolve({ projectRoot }),

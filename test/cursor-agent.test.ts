@@ -55,7 +55,7 @@ describe("Cursor agent adapter", () => {
     });
     const rule = await readFile(rulePath, "utf8");
     expect(rule).toContain("Keep this section.");
-    expect(rule).toContain("@.autoforge/context/current.md");
+    expect(rule).toContain("@.priozar/context/current.md");
     expect(rule.match(/priozar:cursor:start/g)).toHaveLength(1);
   });
 
@@ -82,12 +82,12 @@ describe("Cursor agent adapter", () => {
       mode: "repository-instructions",
       artifacts: [
         ".cursor/rules/autoforge-context.mdc",
-        ".autoforge/context/current.md",
+        ".priozar/context/current.md",
       ],
       message: null,
     });
     await expect(
-      readFile(path.join(projectRoot, ".autoforge/context/current.md"), "utf8"),
+      readFile(path.join(projectRoot, ".priozar/context/current.md"), "utf8"),
     ).resolves.toBe("# Cursor packet\n\nShared context.\n");
     await expect(
       new AgentRegistry([generic, cursor]).resolve({ projectRoot }),

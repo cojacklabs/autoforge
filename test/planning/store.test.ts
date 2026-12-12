@@ -37,7 +37,7 @@ describe("planning artifact store", () => {
     const store = new PlanningArtifactStore(projectRoot);
     const writtenPath = await store.write(artifact);
     expect(writtenPath).toBe(
-      `.autoforge/planning/feature-brief/${artifact.sourceFingerprint}.json`,
+      `.priozar/planning/feature-brief/${artifact.sourceFingerprint}.json`,
     );
     await expect(store.read("feature-brief")).resolves.toEqual(artifact);
     await expect(

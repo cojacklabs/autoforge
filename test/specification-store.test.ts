@@ -62,7 +62,7 @@ describe("specification file store", () => {
 
     await expect(
       store.create(specification("screen.dashboard", "screen")),
-    ).resolves.toBe(".autoforge/specifications/screen/dashboard.md");
+    ).resolves.toBe(".priozar/specifications/screen/dashboard.md");
     await store.create(specification("architecture.system", "architecture"));
     await expect(store.read("screen.dashboard")).resolves.toMatchObject({
       id: "screen.dashboard",
@@ -74,7 +74,7 @@ describe("specification file store", () => {
     ]);
     await expect(
       readFile(
-        path.join(projectRoot, ".autoforge/specifications/screen/dashboard.md"),
+        path.join(projectRoot, ".priozar/specifications/screen/dashboard.md"),
         "utf8",
       ),
     ).resolves.toContain("id: screen.dashboard");
@@ -106,7 +106,7 @@ describe("specification file store", () => {
     });
     const filePath = path.join(
       projectRoot,
-      ".autoforge/specifications/design/wrong.md",
+      ".priozar/specifications/design/wrong.md",
     );
     await mkdir(path.dirname(filePath), { recursive: true });
     await writeFile(
@@ -135,7 +135,7 @@ describe("specification file store", () => {
     const externalRoot = await createDirectory("autoforge-spec-external-");
     await symlink(
       externalRoot,
-      path.join(projectRoot, ".autoforge/specifications"),
+      path.join(projectRoot, ".priozar/specifications"),
       "dir",
     );
     await expect(

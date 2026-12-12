@@ -12,6 +12,7 @@ import {
 } from "./adapter.js";
 import {
   CANONICAL_AGENT_CONTEXT_PATH,
+  canonicalAgentContextPath,
   assertInitializedAgentProject,
   writeCanonicalAgentContext,
 } from "./context.js";
@@ -28,7 +29,7 @@ import {
 
 const GEMINI_INSTRUCTIONS_PATH = "GEMINI.md";
 const ANTIGRAVITY_RULE_PATH = ".agents/rules/autoforge.md";
-const GEMINI_BLOCK: ManagedInstructionBlock = {
+const geminiBlock = (projectRoot: string): ManagedInstructionBlock => ({
   fileName: GEMINI_INSTRUCTIONS_PATH,
   startMarker: "<!-- priozar:gemini:start -->",
   endMarker: "<!-- priozar:gemini:end -->",
@@ -41,12 +42,12 @@ const GEMINI_BLOCK: ManagedInstructionBlock = {
   content: `<!-- priozar:gemini:start -->
 ## Priozar Context
 
-@./${CANONICAL_AGENT_CONTEXT_PATH}
+@./${canonicalAgentContextPath(projectRoot)}
 
 Before edits, run \`priozar check --path <file> --agent gemini\` and follow advisory diagnostics.
 <!-- priozar:gemini:end -->`,
-};
-const ANTIGRAVITY_BLOCK: ManagedInstructionBlock = {
+});
+const antigravityBlock = (projectRoot: string): ManagedInstructionBlock => ({
   fileName: ANTIGRAVITY_RULE_PATH,
   startMarker: "<!-- priozar:antigravity:start -->",
   endMarker: "<!-- priozar:antigravity:end -->",
@@ -59,9 +60,9 @@ const ANTIGRAVITY_BLOCK: ManagedInstructionBlock = {
   content: `<!-- priozar:antigravity:start -->
 ## Priozar Context
 
-Before starting implementation, read \`${CANONICAL_AGENT_CONTEXT_PATH}\` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Run \`priozar check --agent gemini\` before implementation and \`priozar check --path <file> --agent gemini\` before edits.
+Before starting implementation, read \`${canonicalAgentContextPath(projectRoot)}\` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Run \`priozar check --agent gemini\` before implementation and \`priozar check --path <file> --agent gemini\` before edits.
 <!-- priozar:antigravity:end -->`,
-};
+});
 
 interface InstructionState {
   path: string;
@@ -93,7 +94,10 @@ export class GeminiAgentAdapter implements AgentAdapter {
     context: AgentAdapterContext,
   ): Promise<InstructionState[]> {
     return Promise.all(
-      [GEMINI_BLOCK, ANTIGRAVITY_BLOCK].map(async (block) => {
+      [
+        geminiBlock(context.projectRoot),
+        antigravityBlock(context.projectRoot),
+      ].map(async (block) => {
         const destinationPath = await resolveAgentPath(context, block.fileName);
         const existing = await readOptionalText(destinationPath);
         return {
@@ -126,12 +130,16 @@ export class GeminiAgentAdapter implements AgentAdapter {
             ? "low"
             : "none",
       evidence: [
-        ...(configured.some((state) => state.block === GEMINI_BLOCK)
+        ...(configured.some(
+          (state) => state.block.fileName === GEMINI_INSTRUCTIONS_PATH,
+        )
           ? ["Priozar Gemini GEMINI.md block is installed"]
           : states[0]?.existing !== undefined
             ? ["Project GEMINI.md is present"]
             : []),
-        ...(configured.some((state) => state.block === ANTIGRAVITY_BLOCK)
+        ...(configured.some(
+          (state) => state.block.fileName === ANTIGRAVITY_RULE_PATH,
+        )
           ? ["Priozar Antigravity workspace rule is installed"]
           : states[1]?.existing !== undefined
             ? ["Project Antigravity workspace rule is present"]
@@ -190,7 +198,7 @@ export class GeminiAgentAdapter implements AgentAdapter {
     );
     const instructionChecks = states.map((state) => ({
       id:
-        state.block === GEMINI_BLOCK
+        state.block.fileName === GEMINI_INSTRUCTIONS_PATH
           ? "gemini-instructions"
           : "antigravity-rules",
       status:

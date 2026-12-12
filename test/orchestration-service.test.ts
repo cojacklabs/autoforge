@@ -207,7 +207,7 @@ describe("multi-agent orchestration", () => {
       await readFile(
         path.join(
           projectRoot,
-          ".autoforge",
+          ".priozar",
           "orchestration",
           "packets",
           `${writer.id}.json`,

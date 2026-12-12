@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 559,
-  "updatedAt": "2026-12-12T03:48:03.743Z",
+  "revision": 575,
+  "updatedAt": "2026-12-12T04:29:03.510Z",
   "data": {
     "features": [
       {
@@ -2271,10 +2271,10 @@
       {
         "name": "Switch init and attach to create .priozar at release",
         "description": "Until the Priozar release is what users run, init and attach keep creating .autoforge so projects stay readable by already-installed CLIs. At release, change the default to .priozar (and the legacy migration target and gitignore rules) once the compatibility window plan is final.",
-        "status": "paused",
-        "pauseReason": "Release-time switch; flipping now would make new projects unreadable by the installed autoforge 0.25.3",
+        "status": "completed",
+        "pauseReason": null,
         "createdAt": "2026-11-22T20:13:24.465Z",
-        "updatedAt": "2026-11-23T01:19:46.126Z",
+        "updatedAt": "2026-12-12T04:28:58.865Z",
         "id": "task.switch-init-and-attach-to-create-priozar-at-release",
         "phaseId": "phase.external-release-preparation",
         "scope": {
@@ -2478,6 +2478,42 @@
             "docs/PRIOZAR_RELEASE_CHECKLIST.md",
             "test/**",
             "packages/*/test/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Default the state directory to .priozar when none exists",
+        "description": "resolveStateDirectoryName falls back to .autoforge when neither directory exists, so unwritten defaults resolve under the legacy name. Make the fallback .priozar for the 0.26.0 release, keeping .autoforge only when it is the directory that exists. Update tests.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T03:58:53.548Z",
+        "updatedAt": "2026-12-12T04:29:01.100Z",
+        "id": "task.default-the-state-directory-to-priozar-when-none-exists",
+        "phaseId": "phase.external-release-preparation",
+        "scope": {
+          "include": [
+            "src/core/state-directory.ts",
+            "test/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Report and reference the real state directory in agent instructions and store results",
+        "description": "Managed instruction blocks (claude, codex, cursor, gemini, grok) and the specification and context-packet stores print constant .autoforge/... paths. Build the instruction text from the project's resolved state directory so new projects say .priozar and unmigrated ones keep saying .autoforge, and return the real relative path from the stores.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T04:11:52.732Z",
+        "updatedAt": "2026-12-12T04:29:03.329Z",
+        "id": "task.report-and-reference-the-real-state-directory-in-agent-instructions-and-store-results",
+        "phaseId": "phase.external-release-preparation",
+        "scope": {
+          "include": [
+            "src/agents/**",
+            "src/specifications/store.ts",
+            "src/context/store.ts",
+            "test/**"
           ],
           "exclude": []
         }

@@ -102,7 +102,7 @@ describe("design command", () => {
     ).resolves.toBe(EXIT_CODE.success);
     expect(output.stdout).toHaveBeenLastCalledWith(
       expect.stringContaining(
-        ".autoforge/specifications/token/spacing-compact.md",
+        ".priozar/specifications/token/spacing-compact.md",
       ),
     );
 

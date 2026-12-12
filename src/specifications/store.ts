@@ -13,6 +13,7 @@ import path from "node:path";
 
 import { PriozarError, EXIT_CODE } from "../core/errors.js";
 import { resolveContainedProjectPath } from "../core/paths.js";
+import { mapLegacyStatePath } from "../core/state-directory.js";
 import {
   parseSpecificationMarkdown,
   serializeSpecificationMarkdown,
@@ -282,7 +283,10 @@ export class SpecificationFileStore {
     const separator = id.indexOf(".");
     const type = id.slice(0, separator);
     const name = id.slice(separator + 1);
-    return `${this.rootDirectory}/${type}/${name}.md`;
+    return mapLegacyStatePath(
+      path.resolve(this.projectRoot),
+      `${this.rootDirectory}/${type}/${name}.md`,
+    );
   }
 
   private async resolve(projectRelativePath: string): Promise<string> {

@@ -41,7 +41,7 @@ describe("global workspace store", () => {
     });
     for (const directory of ["templates", "doctrines", "cache", "logs"]) {
       await expect(
-        access(path.join(home, ".autoforge", directory)),
+        access(path.join(home, ".priozar", directory)),
       ).resolves.toBeUndefined();
     }
   });
@@ -68,10 +68,10 @@ describe("global workspace store", () => {
     const store = new GlobalWorkspaceStore(home);
 
     expect(store.assetDirectory("templates")).toBe(
-      path.join(home, ".autoforge", "templates"),
+      path.join(home, ".priozar", "templates"),
     );
     expect(store.assetDirectory("doctrines")).toBe(
-      path.join(home, ".autoforge", "doctrines"),
+      path.join(home, ".priozar", "doctrines"),
     );
   });
 });

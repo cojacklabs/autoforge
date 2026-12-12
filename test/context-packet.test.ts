@@ -1,4 +1,11 @@
-import { mkdir, mkdtemp, readFile, rm, symlink } from "node:fs/promises";
+import {
+  rename,
+  mkdir,
+  mkdtemp,
+  readFile,
+  rm,
+  symlink,
+} from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
@@ -325,6 +332,22 @@ describe("context packet compiler", () => {
 });
 
 describe("context packet store", () => {
+  it("reports the legacy current-context path for an unmigrated project", async () => {
+    const projectRoot = await createProject();
+    await rename(
+      path.join(projectRoot, ".priozar"),
+      path.join(projectRoot, ".autoforge"),
+    );
+    const packet = new ContextPacketCompiler().compile(selection());
+    const store = new ContextPacketStore(projectRoot, {
+      temporaryId: () => "packet",
+    });
+    await expect(store.write(packet)).resolves.toEqual({
+      currentPath: ".autoforge/context/current.md",
+      packetPath: ".autoforge/context/packets/issue.packet-output.md",
+    });
+  });
+
   it("atomically writes reproducible history and canonical context", async () => {
     const projectRoot = await createProject();
     const packet = new ContextPacketCompiler().compile(selection());
@@ -333,24 +356,24 @@ describe("context packet store", () => {
     });
 
     await expect(store.write(packet)).resolves.toEqual({
-      currentPath: ".autoforge/context/current.md",
-      packetPath: ".autoforge/context/packets/issue.packet-output.md",
+      currentPath: ".priozar/context/current.md",
+      packetPath: ".priozar/context/packets/issue.packet-output.md",
     });
     const expected = `${packet.content}\n`;
     await expect(
-      readFile(path.join(projectRoot, ".autoforge/context/current.md"), "utf8"),
+      readFile(path.join(projectRoot, ".priozar/context/current.md"), "utf8"),
     ).resolves.toBe(expected);
     await expect(
       readFile(
         path.join(
           projectRoot,
-          ".autoforge/context/packets/issue.packet-output.md",
+          ".priozar/context/packets/issue.packet-output.md",
         ),
         "utf8",
       ),
     ).resolves.toBe(expected);
     await expect(store.write(packet)).resolves.toMatchObject({
-      currentPath: ".autoforge/context/current.md",
+      currentPath: ".priozar/context/current.md",
     });
   });
 
@@ -360,13 +383,10 @@ describe("context packet store", () => {
       path.join(os.tmpdir(), "autoforge-context-packet-outside-"),
     );
     temporaryDirectories.push(outside);
-    await mkdir(path.join(projectRoot, ".autoforge/context"), {
+    await mkdir(path.join(projectRoot, ".priozar/context"), {
       recursive: true,
     });
-    await symlink(
-      outside,
-      path.join(projectRoot, ".autoforge/context/packets"),
-    );
+    await symlink(outside, path.join(projectRoot, ".priozar/context/packets"));
 
     await expect(
       new ContextPacketStore(projectRoot).write(

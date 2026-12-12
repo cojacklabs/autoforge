@@ -33,10 +33,10 @@ describe("detach command", () => {
       runDetachCommand({ args: [project], output, homeDirectory: home }),
     ).resolves.toBe(0);
     expect(
-      await readFile(path.join(project, ".autoforge", "config.json"), "utf8"),
+      await readFile(path.join(project, ".priozar", "config.json"), "utf8"),
     ).toContain("projectId");
     expect(
-      await readFile(path.join(home, ".autoforge", "config.json"), "utf8"),
+      await readFile(path.join(home, ".priozar", "config.json"), "utf8"),
     ).not.toContain(project);
   });
 });

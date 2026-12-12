@@ -31,17 +31,14 @@ describe("digital twin projection store", () => {
 
     expect(await store.read()).toEqual(projection);
     expect(
-      await readFile(
-        path.join(root, ".autoforge/twin/projection.json"),
-        "utf8",
-      ),
+      await readFile(path.join(root, ".priozar/twin/projection.json"), "utf8"),
     ).toContain('"schemaVersion": 1');
   });
 
   it("treats a cache using a no-longer-valid node type as absent instead of throwing", async () => {
     const root = await mkdtemp(path.join(os.tmpdir(), "autoforge-twin-"));
     roots.push(root);
-    const cacheDir = path.join(root, ".autoforge/twin");
+    const cacheDir = path.join(root, ".priozar/twin");
     await mkdir(cacheDir, { recursive: true });
     await writeFile(
       path.join(cacheDir, "projection.json"),
@@ -54,7 +51,7 @@ describe("digital twin projection store", () => {
             id: "work.legacy",
             type: "work",
             title: "Legacy work node",
-            source: ".autoforge/state/work.json",
+            source: ".priozar/state/work.json",
             updatedAt: "2026-08-22T12:00:00.000Z",
           },
         ],

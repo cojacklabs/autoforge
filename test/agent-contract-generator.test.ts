@@ -35,7 +35,7 @@ describe("agent contract generator", () => {
     });
     const store = new AgentContractStore(projectRoot);
     await expect(store.write(contract)).resolves.toBe(
-      ".autoforge/agent-contract.json",
+      ".priozar/agent-contract.json",
     );
     await expect(store.read()).resolves.toEqual(contract);
     expect(contract.requiredActions).toContain(
@@ -72,7 +72,7 @@ describe("agent contract generator", () => {
     directories.push(root);
     const previousRoot = path.join(root, "before");
     const currentRoot = path.join(root, "after");
-    await mkdir(path.join(currentRoot, ".autoforge"), { recursive: true });
+    await mkdir(path.join(currentRoot, ".priozar"), { recursive: true });
     const store = new AgentContractStore(currentRoot);
     await store.write(
       generateAgentContract({

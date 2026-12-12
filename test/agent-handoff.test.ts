@@ -48,7 +48,7 @@ describe("cross-agent handoff continuity", () => {
 
     const location = await repository.write(fixture);
     expect(path.relative(projectRoot, location)).toBe(
-      ".autoforge/handoffs/handoff.claude-to-codex-v0-25.json",
+      ".priozar/handoffs/handoff.claude-to-codex-v0-25.json",
     );
     await expect(repository.read(fixture.id)).resolves.toEqual(fixture);
     await expect(repository.list()).resolves.toEqual([fixture]);

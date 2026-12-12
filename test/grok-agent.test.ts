@@ -57,9 +57,9 @@ describe("Grok Build agent adapter", () => {
     expect(instructions).toContain("Keep this section.");
     expect(instructions.match(/priozar:codex:start/g)).toHaveLength(1);
     expect(instructions.match(/priozar:grok:start/g)).toHaveLength(1);
-    expect(
-      instructions.match(/\.autoforge\/context\/current\.md/g),
-    ).toHaveLength(2);
+    expect(instructions.match(/\.priozar\/context\/current\.md/g)).toHaveLength(
+      2,
+    );
   });
 
   it("delivers shared context and wins fallback resolution", async () => {
@@ -83,11 +83,11 @@ describe("Grok Build agent adapter", () => {
     ).resolves.toEqual({
       status: "delivered",
       mode: "repository-instructions",
-      artifacts: ["AGENTS.md", ".autoforge/context/current.md"],
+      artifacts: ["AGENTS.md", ".priozar/context/current.md"],
       message: null,
     });
     await expect(
-      readFile(path.join(projectRoot, ".autoforge/context/current.md"), "utf8"),
+      readFile(path.join(projectRoot, ".priozar/context/current.md"), "utf8"),
     ).resolves.toBe("# Grok packet\n\nShared context.\n");
     await expect(
       new AgentRegistry([generic, grok]).resolve({ projectRoot }),

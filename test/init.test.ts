@@ -60,14 +60,15 @@ describe("project initialization", () => {
 
     await expect(initializeFixture(projectRoot)).resolves.toMatchObject({
       status: "current",
-      directory: path.join(projectRoot, ".autoforge"),
+      directory: path.join(projectRoot, ".priozar"),
     });
 
+    expect((await readdir(path.join(projectRoot, ".priozar"))).sort()).toEqual([
+      "config.json",
+      "state",
+    ]);
     expect(
-      (await readdir(path.join(projectRoot, ".autoforge"))).sort(),
-    ).toEqual(["config.json", "state"]);
-    expect(
-      (await readdir(path.join(projectRoot, ".autoforge", "state"))).sort(),
+      (await readdir(path.join(projectRoot, ".priozar", "state"))).sort(),
     ).toEqual([
       "decisions.json",
       "doctrine-session.json",
@@ -80,7 +81,7 @@ describe("project initialization", () => {
     const config = parseConfig(
       JSON.parse(
         await readFile(
-          path.join(projectRoot, ".autoforge", "config.json"),
+          path.join(projectRoot, ".priozar", "config.json"),
           "utf8",
         ),
       ),
@@ -88,7 +89,7 @@ describe("project initialization", () => {
     const metadata = parseProjectMetadataEnvelope(
       JSON.parse(
         await readFile(
-          path.join(projectRoot, ".autoforge", "state", "metadata.json"),
+          path.join(projectRoot, ".priozar", "state", "metadata.json"),
           "utf8",
         ),
       ),
@@ -103,7 +104,7 @@ describe("project initialization", () => {
       workStateEnvelopeSchema.parse(
         JSON.parse(
           await readFile(
-            path.join(projectRoot, ".autoforge", "state", "work.json"),
+            path.join(projectRoot, ".priozar", "state", "work.json"),
             "utf8",
           ),
         ),
@@ -123,7 +124,7 @@ describe("project initialization", () => {
       sessionStateEnvelopeSchema.parse(
         JSON.parse(
           await readFile(
-            path.join(projectRoot, ".autoforge", "state", "session.json"),
+            path.join(projectRoot, ".priozar", "state", "session.json"),
             "utf8",
           ),
         ),
@@ -137,7 +138,7 @@ describe("project initialization", () => {
       decisionMemoryEnvelopeSchema.parse(
         JSON.parse(
           await readFile(
-            path.join(projectRoot, ".autoforge", "state", "decisions.json"),
+            path.join(projectRoot, ".priozar", "state", "decisions.json"),
             "utf8",
           ),
         ),
@@ -150,7 +151,7 @@ describe("project initialization", () => {
     const doctrines = doctrineRegistryEnvelopeSchema.parse(
       JSON.parse(
         await readFile(
-          path.join(projectRoot, ".autoforge", "state", "doctrines.json"),
+          path.join(projectRoot, ".priozar", "state", "doctrines.json"),
           "utf8",
         ),
       ),
@@ -169,7 +170,7 @@ describe("project initialization", () => {
   it("refuses repeated initialization without changing files", async () => {
     const projectRoot = await createProject();
     await initializeFixture(projectRoot);
-    const configPath = path.join(projectRoot, ".autoforge", "config.json");
+    const configPath = path.join(projectRoot, ".priozar", "config.json");
     const originalConfig = await readFile(configPath, "utf8");
 
     await expect(initializeFixture(projectRoot)).rejects.toMatchObject({
@@ -181,7 +182,7 @@ describe("project initialization", () => {
 
   it("detects and preserves a legacy installation", async () => {
     const projectRoot = await createProject();
-    const legacyFile = path.join(projectRoot, ".autoforge", "ai", "README.md");
+    const legacyFile = path.join(projectRoot, ".priozar", "ai", "README.md");
     await mkdir(path.dirname(legacyFile), { recursive: true });
     await writeFile(legacyFile, "legacy\n");
 
@@ -193,12 +194,12 @@ describe("project initialization", () => {
       details: { status: "legacy" },
     });
     expect(await readFile(legacyFile, "utf8")).toBe("legacy\n");
-    expect(await readdir(path.join(projectRoot, ".autoforge"))).toEqual(["ai"]);
+    expect(await readdir(path.join(projectRoot, ".priozar"))).toEqual(["ai"]);
   });
 
   it("refuses a partial installation", async () => {
     const projectRoot = await createProject();
-    const autoforgeDirectory = path.join(projectRoot, ".autoforge");
+    const autoforgeDirectory = path.join(projectRoot, ".priozar");
     await mkdir(autoforgeDirectory);
     await writeFile(path.join(autoforgeDirectory, "config.json"), "{}\n");
 
@@ -228,7 +229,7 @@ describe("init command", () => {
       }),
     ).resolves.toBe(EXIT_CODE.success);
     expect(output.stdout).toHaveBeenCalledWith(
-      `Initialized Priozar in ${path.join(projectRoot, ".autoforge")}`,
+      `Initialized Priozar in ${path.join(projectRoot, ".priozar")}`,
     );
     await expect(inspectInstallation(projectRoot)).resolves.toMatchObject({
       status: "current",

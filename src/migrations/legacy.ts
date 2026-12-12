@@ -20,6 +20,7 @@ import {
   qualityGateCommandSchema,
   type QualityGateCommand,
 } from "../core/config.js";
+import { resolveStateDirectoryPath } from "../core/state-directory.js";
 import { PriozarError, EXIT_CODE } from "../core/errors.js";
 import {
   legacyMigrationPlanSchema,
@@ -390,11 +391,11 @@ export async function migrateLegacyProject(
       ...(options.now ? { now: options.now } : {}),
       temporaryId,
     });
-    const stagedConfigPath = path.join(
-      stagingRoot,
-      ".autoforge",
-      "config.json",
-    );
+    // initializeProject now creates the successor directory; the migrated 0.7
+    // tree is published under the legacy name this project already uses, and
+    // `migrate brand` moves it afterwards.
+    const stagedStateDirectory = resolveStateDirectoryPath(stagingRoot);
+    const stagedConfigPath = path.join(stagedStateDirectory, "config.json");
     const stagedConfig = parseConfig(await readJson(stagedConfigPath));
     await writeFile(
       stagedConfigPath,
@@ -430,7 +431,7 @@ export async function migrateLegacyProject(
     backupComplete = true;
     await rename(targetDirectory, displacedLegacy);
     legacyDisplaced = true;
-    await rename(path.join(stagingRoot, ".autoforge"), targetDirectory);
+    await rename(stagedStateDirectory, targetDirectory);
     currentPublished = true;
     if ((await inspectInstallation(projectRoot)).status !== "current") {
       throw new PriozarError(

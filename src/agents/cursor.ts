@@ -13,6 +13,7 @@ import {
 } from "./adapter.js";
 import {
   CANONICAL_AGENT_CONTEXT_PATH,
+  canonicalAgentContextPath,
   assertInitializedAgentProject,
   writeCanonicalAgentContext,
 } from "./context.js";
@@ -35,22 +36,22 @@ const START_MARKER = "<!-- priozar:cursor:start -->";
 const LEGACY_START_MARKER = "<!-- autoforge:cursor:start -->";
 const END_MARKER = "<!-- priozar:cursor:end -->";
 const LEGACY_END_MARKER = "<!-- autoforge:cursor:end -->";
-const MANAGED_BLOCK = `${START_MARKER}
+const managedBlock = (projectRoot: string): string => `${START_MARKER}
 # Priozar Context
 
-@${CANONICAL_AGENT_CONTEXT_PATH}
+@${canonicalAgentContextPath(projectRoot)}
 
 Follow the active work, doctrine, decision, scope, and validation guidance in the referenced context. Run \`priozar check --agent cursor\` before implementation and \`priozar check --path <file> --agent cursor\` before edits.
 ${END_MARKER}`;
-const INSTRUCTION_BLOCK: ManagedInstructionBlock = {
+const instructionBlock = (projectRoot: string): ManagedInstructionBlock => ({
   fileName: RULE_PATH,
   startMarker: START_MARKER,
   endMarker: END_MARKER,
   legacyMarkers: [
     { startMarker: LEGACY_START_MARKER, endMarker: LEGACY_END_MARKER },
   ],
-  content: MANAGED_BLOCK,
-};
+  content: managedBlock(projectRoot),
+});
 
 function hasAlwaysApplyFrontmatter(content: string | undefined): boolean {
   if (content === undefined) {
@@ -88,7 +89,7 @@ export class CursorAgentAdapter implements AgentAdapter {
     );
     const instructionStatus = inspectManagedInstructionBlock(
       rule,
-      INSTRUCTION_BLOCK,
+      instructionBlock(context.projectRoot),
     );
     const configured =
       instructionStatus === "configured" && hasAlwaysApplyFrontmatter(rule);
@@ -128,8 +129,11 @@ export class CursorAgentAdapter implements AgentAdapter {
     }
     const merged =
       existing === undefined
-        ? `${RULE_FRONTMATTER}\n${MANAGED_BLOCK}\n`
-        : mergeManagedInstructionBlock(existing, INSTRUCTION_BLOCK);
+        ? `${RULE_FRONTMATTER}\n${managedBlock(context.projectRoot)}\n`
+        : mergeManagedInstructionBlock(
+            existing,
+            instructionBlock(context.projectRoot),
+          );
     if (existing === merged) {
       return agentSetupResultSchema.parse({
         status: "already-configured",
@@ -167,7 +171,7 @@ export class CursorAgentAdapter implements AgentAdapter {
     );
     const instructionStatus = inspectManagedInstructionBlock(
       rule,
-      INSTRUCTION_BLOCK,
+      instructionBlock(context.projectRoot),
     );
     const validFrontmatter = hasAlwaysApplyFrontmatter(rule);
     const contextAvailable = await pathExists(

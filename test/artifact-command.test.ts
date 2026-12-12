@@ -56,7 +56,7 @@ describe("artifact command", () => {
     ).resolves.toBe("# Existing plan\n");
     const registry = JSON.parse(
       await readFile(
-        path.join(root, ".autoforge", "artifacts", "registry.json"),
+        path.join(root, ".priozar", "artifacts", "registry.json"),
         "utf8",
       ),
     );

@@ -3,6 +3,7 @@ import {
   mkdtemp,
   readFile,
   readdir,
+  rename,
   rm,
   stat,
   writeFile,
@@ -46,6 +47,8 @@ async function createInitializedProject(): Promise<string> {
     now: () => new Date("2026-08-19T23:30:00.000Z"),
     temporaryId: () => "brand-test",
   });
+  // initializeProject now creates .priozar; migration starts from a legacy tree.
+  await rename(path.join(root, ".priozar"), path.join(root, SOURCE));
   // Untracked runtime state that a naive copy of tracked files would lose.
   await mkdir(path.join(root, SOURCE, "context"), { recursive: true });
   await writeFile(path.join(root, SOURCE, "context", "current.md"), "ctx");

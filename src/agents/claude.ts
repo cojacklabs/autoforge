@@ -17,6 +17,7 @@ import {
 } from "./claude-hooks.js";
 import {
   CANONICAL_AGENT_CONTEXT_PATH,
+  canonicalAgentContextPath,
   assertInitializedAgentProject,
   writeCanonicalAgentContext,
 } from "./context.js";
@@ -35,20 +36,20 @@ const LEGACY_START_MARKER = "<!-- autoforge:claude:start -->";
 const END_MARKER = "<!-- priozar:claude:end -->";
 const LEGACY_END_MARKER = "<!-- autoforge:claude:end -->";
 const INSTRUCTIONS_PATH = "CLAUDE.md";
-const MANAGED_BLOCK = `${START_MARKER}
+const managedBlock = (projectRoot: string): string => `${START_MARKER}
 ## Priozar Context
 
-Before starting implementation, read \`${CANONICAL_AGENT_CONTEXT_PATH}\` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Priozar's managed Claude hook blocks native file edits without active, in-scope, current context.
+Before starting implementation, read \`${canonicalAgentContextPath(projectRoot)}\` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Priozar's managed Claude hook blocks native file edits without active, in-scope, current context.
 ${END_MARKER}`;
-const INSTRUCTION_BLOCK: ManagedInstructionBlock = {
+const instructionBlock = (projectRoot: string): ManagedInstructionBlock => ({
   fileName: INSTRUCTIONS_PATH,
   startMarker: START_MARKER,
   endMarker: END_MARKER,
   legacyMarkers: [
     { startMarker: LEGACY_START_MARKER, endMarker: LEGACY_END_MARKER },
   ],
-  content: MANAGED_BLOCK,
-};
+  content: managedBlock(projectRoot),
+});
 
 export interface ClaudeAgentAdapterOptions {
   temporaryId?: () => string;
@@ -74,7 +75,7 @@ export class ClaudeAgentAdapter implements AgentAdapter {
     const instructions = await readOptionalText(instructionsPath);
     const instructionStatus = inspectManagedInstructionBlock(
       instructions,
-      INSTRUCTION_BLOCK,
+      instructionBlock(context.projectRoot),
     );
     const claudeSettings = await pathExists(
       await resolveAgentPath(context, ".claude/settings.json"),
@@ -108,7 +109,10 @@ export class ClaudeAgentAdapter implements AgentAdapter {
     await assertInitializedAgentProject(context);
     const instructionsPath = await resolveAgentPath(context, INSTRUCTIONS_PATH);
     const existing = await readOptionalText(instructionsPath);
-    const merged = mergeManagedInstructionBlock(existing, INSTRUCTION_BLOCK);
+    const merged = mergeManagedInstructionBlock(
+      existing,
+      instructionBlock(context.projectRoot),
+    );
     const hook = await prepareClaudeGuardrailSettings(context);
     const instructionChanged = existing !== merged;
     const hookChanged = hook.existing !== hook.merged;
@@ -157,7 +161,7 @@ export class ClaudeAgentAdapter implements AgentAdapter {
     );
     const instructionStatus = inspectManagedInstructionBlock(
       instructions,
-      INSTRUCTION_BLOCK,
+      instructionBlock(context.projectRoot),
     );
     const contextAvailable = await pathExists(
       await resolveAgentPath(context, CANONICAL_AGENT_CONTEXT_PATH),

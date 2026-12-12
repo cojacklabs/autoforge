@@ -59,9 +59,10 @@ describe("state directory resolution", () => {
     expect(resolveStateDirectoryName(root)).toBe(".priozar");
   });
 
-  it("falls back to the legacy name when neither exists", async () => {
+  it("defaults to .priozar when neither directory exists", async () => {
     const root = await createProject();
-    expect(resolveStateDirectoryName(root)).toBe(".autoforge");
+    expect(resolveStateDirectoryName(root)).toBe(".priozar");
+    expect(resolveStateDirectoryPath(root)).toBe(path.join(root, ".priozar"));
   });
 });
 

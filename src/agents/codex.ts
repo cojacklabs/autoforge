@@ -12,6 +12,7 @@ import {
 } from "./adapter.js";
 import {
   CANONICAL_AGENT_CONTEXT_PATH,
+  canonicalAgentContextPath,
   assertInitializedAgentProject,
   writeCanonicalAgentContext,
 } from "./context.js";
@@ -30,20 +31,20 @@ const LEGACY_START_MARKER = "<!-- autoforge:codex:start -->";
 const END_MARKER = "<!-- priozar:codex:end -->";
 const LEGACY_END_MARKER = "<!-- autoforge:codex:end -->";
 const INSTRUCTIONS_PATH = "AGENTS.md";
-const MANAGED_BLOCK = `${START_MARKER}
+const managedBlock = (projectRoot: string): string => `${START_MARKER}
 ## Priozar Context
 
-Before starting implementation, read \`${CANONICAL_AGENT_CONTEXT_PATH}\` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Run \`priozar check --agent codex\` before implementation and \`priozar check --path <file> --agent codex\` before edits.
+Before starting implementation, read \`${canonicalAgentContextPath(projectRoot)}\` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Run \`priozar check --agent codex\` before implementation and \`priozar check --path <file> --agent codex\` before edits.
 ${END_MARKER}`;
-const INSTRUCTION_BLOCK: ManagedInstructionBlock = {
+const instructionBlock = (projectRoot: string): ManagedInstructionBlock => ({
   fileName: INSTRUCTIONS_PATH,
   startMarker: START_MARKER,
   endMarker: END_MARKER,
   legacyMarkers: [
     { startMarker: LEGACY_START_MARKER, endMarker: LEGACY_END_MARKER },
   ],
-  content: MANAGED_BLOCK,
-};
+  content: managedBlock(projectRoot),
+});
 
 export interface CodexAgentAdapterOptions {
   temporaryId?: () => string;
@@ -68,8 +69,10 @@ export class CodexAgentAdapter implements AgentAdapter {
     const instructionsPath = await resolveAgentPath(context, INSTRUCTIONS_PATH);
     const instructions = await readOptionalText(instructionsPath);
     const managed =
-      inspectManagedInstructionBlock(instructions, INSTRUCTION_BLOCK) ===
-      "configured";
+      inspectManagedInstructionBlock(
+        instructions,
+        instructionBlock(context.projectRoot),
+      ) === "configured";
     const codexConfig = await pathExists(
       await resolveAgentPath(context, ".codex/config.toml"),
     );
@@ -88,7 +91,10 @@ export class CodexAgentAdapter implements AgentAdapter {
     await assertInitializedAgentProject(context);
     const instructionsPath = await resolveAgentPath(context, INSTRUCTIONS_PATH);
     const existing = await readOptionalText(instructionsPath);
-    const merged = mergeManagedInstructionBlock(existing, INSTRUCTION_BLOCK);
+    const merged = mergeManagedInstructionBlock(
+      existing,
+      instructionBlock(context.projectRoot),
+    );
     if (existing === merged) {
       return agentSetupResultSchema.parse({
         status: "already-configured",
@@ -126,7 +132,7 @@ export class CodexAgentAdapter implements AgentAdapter {
     );
     const instructionStatus = inspectManagedInstructionBlock(
       instructions,
-      INSTRUCTION_BLOCK,
+      instructionBlock(context.projectRoot),
     );
     const contextAvailable = await pathExists(
       await resolveAgentPath(context, CANONICAL_AGENT_CONTEXT_PATH),

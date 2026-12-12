@@ -143,11 +143,11 @@ describe("twin command", () => {
       startDirectory: root,
     });
 
-    await mkdir(path.join(root, ".autoforge", "governance"), {
+    await mkdir(path.join(root, ".priozar", "governance"), {
       recursive: true,
     });
     await writeFile(
-      path.join(root, ".autoforge", "governance", "constitution.json"),
+      path.join(root, ".priozar", "governance", "constitution.json"),
       JSON.stringify({
         id: "constitution.default",
         name: "Default Constitution",
@@ -169,7 +169,7 @@ describe("twin command", () => {
             nonGoals: [],
           },
         ],
-        source: ".autoforge/governance/constitution.json",
+        source: ".priozar/governance/constitution.json",
         updatedAt: "2026-08-22T12:00:00.000Z",
       }),
       "utf8",
