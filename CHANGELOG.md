@@ -12,7 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-## [0.26.0] - Unreleased
+## [0.26.0] - 2026-12-11
 
 AutoForge is now Priozar. The `autoforge` command, `.autoforge/` state and
 `AUTOFORGE_*` variables keep working through a compatibility window.

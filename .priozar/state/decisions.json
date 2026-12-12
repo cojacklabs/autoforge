@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 202,
-  "updatedAt": "2026-12-12T04:48:15.463Z",
+  "revision": 203,
+  "updatedAt": "2026-12-12T04:51:34.703Z",
   "data": {
     "decisions": [
       {
@@ -4951,6 +4951,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T04:48:15.430Z",
         "updatedAt": "2026-12-12T04:48:15.430Z"
+      },
+      {
+        "id": "decision.0-26-0-release-candidate-verified-and-dated-2026-12-11",
+        "statement": "0.26.0 release candidate verified and dated 2026-12-11",
+        "reasoning": "Packed protocol, core, sdk 0.2.0 and the CLI 0.26.0, installed them into an empty project, confirmed both commands print 0.26.0, the SDK exports both names, and init from the tarball creates .priozar. Gate passes.",
+        "consequences": [
+          "Safe to push main and tag v0.26.0; publishing remains a human step."
+        ],
+        "scope": [
+          "release"
+        ],
+        "keywords": [
+          "smoke"
+        ],
+        "relatedWork": [
+          "task.date-the-0-26-0-changelog-and-verify-the-release-candidate"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T04:51:34.663Z",
+        "updatedAt": "2026-12-12T04:51:34.663Z"
       }
     ]
   }

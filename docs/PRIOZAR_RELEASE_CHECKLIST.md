@@ -58,8 +58,8 @@ history, so this signals the visible rename without a 1.0 promise.
       because it is not a pnpm workspace member. Its internal ranges and the
       SDK and Core ranges now require `^0.2.0` (Changesets left them at
       `^0.1.x`, which would not accept 0.2.0), and the lockfile is updated.
-- [ ] At tag time, replace "Unreleased" in the `## [0.26.0]` heading of
-      `CHANGELOG.md` with the release date, and re-run the full gate.
+- [x] At tag time, replace "Unreleased" in the `## [0.26.0]` heading of
+      `CHANGELOG.md` with the release date (2026-12-11), and re-run the full gate.
 - [ ] Tag the release with the same version as the root `package.json`;
       `deploy.yml` fails when they differ.
 

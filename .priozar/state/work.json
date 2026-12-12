@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 581,
-  "updatedAt": "2026-12-12T04:48:16.111Z",
+  "revision": 584,
+  "updatedAt": "2026-12-12T04:51:35.494Z",
   "data": {
     "features": [
       {
@@ -2558,6 +2558,23 @@
             "packages/*/package.json",
             ".github/workflows/ci.yml",
             "docs/planning/0.26/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Date the 0.26.0 changelog and verify the release candidate",
+        "description": "Replace Unreleased in the 0.26.0 heading with 2026-12-11, tick the checklist items, re-run the gate, and run the local pack and install smoke test on the final commit before tagging.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T04:48:28.156Z",
+        "updatedAt": "2026-12-12T04:51:35.361Z",
+        "id": "task.date-the-0-26-0-changelog-and-verify-the-release-candidate",
+        "phaseId": "phase.external-release-preparation",
+        "scope": {
+          "include": [
+            "CHANGELOG.md",
+            "docs/PRIOZAR_RELEASE_CHECKLIST.md"
           ],
           "exclude": []
         }
