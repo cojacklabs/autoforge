@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 194,
-  "updatedAt": "2026-12-12T03:35:29.661Z",
+  "revision": 195,
+  "updatedAt": "2026-12-12T03:38:20.248Z",
   "data": {
     "decisions": [
       {
@@ -4775,6 +4775,28 @@
         "kind": "bugfix",
         "createdAt": "2026-12-12T03:35:29.634Z",
         "updatedAt": "2026-12-12T03:35:29.634Z"
+      },
+      {
+        "id": "decision.migrate-and-contract-output-now-say-priozar-and-the-real-state-directory",
+        "statement": "migrate and contract output now say priozar and the real state directory",
+        "reasoning": "The brand migration hint and usage said 'autoforge migrate', and contract generate always printed .autoforge even when the file was written to .priozar. The legacy-version messages that name AutoForge 0.x as a source version are accurate and stay. Three tests cover the hint, the usage line and both directory names.",
+        "consequences": [
+          "Users running the headline migration command see the right command and path."
+        ],
+        "scope": [
+          "commands"
+        ],
+        "keywords": [
+          "wording"
+        ],
+        "relatedWork": [
+          "issue.fix-stale-autoforge-wording-in-migrate-and-contract-output"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "bugfix",
+        "createdAt": "2026-12-12T03:38:20.222Z",
+        "updatedAt": "2026-12-12T03:38:20.222Z"
       }
     ]
   }

@@ -52,7 +52,7 @@ function formatBrandResult(plan: BrandMigrationPlan): string {
       `Planned actions: ${plan.artifacts.length}`,
       ...actions,
       `${plan.sourceDirectory} is removed only after the copy is verified and validated.`,
-      "Run 'autoforge migrate brand' to apply migration with recoverable backup.",
+      "Run 'priozar migrate brand' to apply migration with recoverable backup.",
     ].join("\n");
   }
   return [
@@ -75,7 +75,7 @@ export async function runMigrateCommand(
     else if (argument === "--json") json = true;
     else {
       options.output.stderr(
-        "Usage: autoforge migrate [brand] [--dry-run] [--json]",
+        "Usage: priozar migrate [brand] [--dry-run] [--json]",
       );
       return EXIT_CODE.usage;
     }
