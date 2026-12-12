@@ -31,8 +31,10 @@ const RULE_FRONTMATTER = `---
 description: "Loads the current Priozar orchestration context."
 alwaysApply: true
 ---`;
-const START_MARKER = "<!-- autoforge:cursor:start -->";
-const END_MARKER = "<!-- autoforge:cursor:end -->";
+const START_MARKER = "<!-- priozar:cursor:start -->";
+const LEGACY_START_MARKER = "<!-- autoforge:cursor:start -->";
+const END_MARKER = "<!-- priozar:cursor:end -->";
+const LEGACY_END_MARKER = "<!-- autoforge:cursor:end -->";
 const MANAGED_BLOCK = `${START_MARKER}
 # Priozar Context
 
@@ -44,6 +46,9 @@ const INSTRUCTION_BLOCK: ManagedInstructionBlock = {
   fileName: RULE_PATH,
   startMarker: START_MARKER,
   endMarker: END_MARKER,
+  legacyMarkers: [
+    { startMarker: LEGACY_START_MARKER, endMarker: LEGACY_END_MARKER },
+  ],
   content: MANAGED_BLOCK,
 };
 

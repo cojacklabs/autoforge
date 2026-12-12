@@ -25,8 +25,10 @@ import {
   type ManagedInstructionBlock,
 } from "./instructions.js";
 
-const START_MARKER = "<!-- autoforge:codex:start -->";
-const END_MARKER = "<!-- autoforge:codex:end -->";
+const START_MARKER = "<!-- priozar:codex:start -->";
+const LEGACY_START_MARKER = "<!-- autoforge:codex:start -->";
+const END_MARKER = "<!-- priozar:codex:end -->";
+const LEGACY_END_MARKER = "<!-- autoforge:codex:end -->";
 const INSTRUCTIONS_PATH = "AGENTS.md";
 const MANAGED_BLOCK = `${START_MARKER}
 ## Priozar Context
@@ -37,6 +39,9 @@ const INSTRUCTION_BLOCK: ManagedInstructionBlock = {
   fileName: INSTRUCTIONS_PATH,
   startMarker: START_MARKER,
   endMarker: END_MARKER,
+  legacyMarkers: [
+    { startMarker: LEGACY_START_MARKER, endMarker: LEGACY_END_MARKER },
+  ],
   content: MANAGED_BLOCK,
 };
 

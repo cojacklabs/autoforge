@@ -70,8 +70,8 @@ describe("agent adapter coexistence", () => {
       path.join(projectRoot, "AGENTS.md"),
       "utf8",
     );
-    expect(instructions.match(/autoforge:codex:start/g)).toHaveLength(1);
-    expect(instructions.match(/autoforge:grok:start/g)).toHaveLength(1);
+    expect(instructions.match(/priozar:codex:start/g)).toHaveLength(1);
+    expect(instructions.match(/priozar:grok:start/g)).toHaveLength(1);
 
     const registry = new AgentRegistry(adapters);
     await expect(registry.resolve({ projectRoot })).resolves.toMatchObject({

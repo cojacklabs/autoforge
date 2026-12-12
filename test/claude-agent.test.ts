@@ -53,7 +53,7 @@ describe("Claude agent adapter", () => {
     const instructions = await readFile(instructionsPath, "utf8");
     expect(instructions).toContain("Keep this section.");
     expect(instructions).toContain(".autoforge/context/current.md");
-    expect(instructions.match(/autoforge:claude:start/g)).toHaveLength(1);
+    expect(instructions.match(/priozar:claude:start/g)).toHaveLength(1);
     const settings = JSON.parse(
       await readFile(path.join(projectRoot, ".claude/settings.json"), "utf8"),
     );
@@ -65,7 +65,7 @@ describe("Claude agent adapter", () => {
             hooks: [
               {
                 type: "command",
-                command: "autoforge check --hook claude",
+                command: "priozar check --hook claude",
               },
             ],
           },

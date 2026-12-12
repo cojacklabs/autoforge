@@ -11,6 +11,50 @@ export interface ManagedInstructionBlock {
   startMarker: string;
   endMarker: string;
   content: string;
+  /**
+   * Marker pairs written by earlier AutoForge releases. A block found under one
+   * of these is reported as outdated and rewritten under the current markers,
+   * so existing installations migrate on their next setup.
+   */
+  legacyMarkers?: ReadonlyArray<{ startMarker: string; endMarker: string }>;
+}
+
+interface LocatedBlock {
+  start: number;
+  end: number;
+  endMarker: string;
+  legacy: boolean;
+}
+
+/** Finds the managed block under the current markers, else a legacy pair. */
+function locateBlock(
+  content: string,
+  block: ManagedInstructionBlock,
+): LocatedBlock | "malformed" | undefined {
+  const candidates = [
+    {
+      startMarker: block.startMarker,
+      endMarker: block.endMarker,
+      legacy: false,
+    },
+    ...(block.legacyMarkers ?? []).map((pair) => ({ ...pair, legacy: true })),
+  ];
+  for (const candidate of candidates) {
+    const start = content.indexOf(candidate.startMarker);
+    const end = content.indexOf(candidate.endMarker);
+    if (start >= 0 !== end >= 0 || (start >= 0 && end < start)) {
+      return "malformed";
+    }
+    if (start >= 0) {
+      return {
+        start,
+        end,
+        endMarker: candidate.endMarker,
+        legacy: candidate.legacy,
+      };
+    }
+  }
+  return undefined;
 }
 
 export type ManagedInstructionStatus =
@@ -59,13 +103,15 @@ export function inspectManagedInstructionBlock(
   if (existing === undefined) {
     return "absent";
   }
-  const start = existing.indexOf(block.startMarker);
-  const end = existing.indexOf(block.endMarker);
-  if (start >= 0 !== end >= 0 || (start >= 0 && end < start)) {
+  const located = locateBlock(existing, block);
+  if (located === "malformed") {
     return "malformed";
   }
-  if (start < 0) {
+  if (!located) {
     return "absent";
+  }
+  if (located.legacy) {
+    return "outdated";
   }
   return existing.includes(block.content) ? "configured" : "outdated";
 }
@@ -83,11 +129,10 @@ export function mergeManagedInstructionBlock(
     );
   }
   const content = existing?.replace(/\s+$/, "") ?? "";
-  const start = content.indexOf(block.startMarker);
-  if (start >= 0) {
-    const end = content.indexOf(block.endMarker);
-    const after = end + block.endMarker.length;
-    return `${content.slice(0, start)}${block.content}${content.slice(after)}\n`;
+  const located = locateBlock(content, block);
+  if (located && located !== "malformed") {
+    const after = located.end + located.endMarker.length;
+    return `${content.slice(0, located.start)}${block.content}${content.slice(after)}\n`;
   }
   return `${content ? `${content}\n\n` : ""}${block.content}\n`;
 }

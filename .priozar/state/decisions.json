@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 195,
-  "updatedAt": "2026-12-12T03:38:20.248Z",
+  "revision": 196,
+  "updatedAt": "2026-12-12T03:43:53.759Z",
   "data": {
     "decisions": [
       {
@@ -4797,6 +4797,28 @@
         "kind": "bugfix",
         "createdAt": "2026-12-12T03:38:20.222Z",
         "updatedAt": "2026-12-12T03:38:20.222Z"
+      },
+      {
+        "id": "decision.agent-adapters-write-priozar-markers-and-the-priozar-hook-and-migrate-autoforge",
+        "statement": "Agent adapters write priozar markers and the priozar hook, and migrate AutoForge forms on the next setup",
+        "reasoning": "ManagedInstructionBlock gained legacyMarkers; a block under the old autoforge markers is reported outdated and rewritten in place under priozar:<agent> markers, with surrounding user text kept. The Claude hook now installs 'priozar check --hook claude' and replaces the old 'autoforge check --hook claude' while keeping the user's other hooks. A current marker wins when both are present, and an unbalanced legacy block is still malformed. Six new tests cover this and five old-marker assertions were updated.",
+        "consequences": [
+          "Existing installs keep working through the alias and move to the priozar form when setup next runs. The rule file names .cursor/rules/autoforge-context.mdc and .agents/rules/autoforge.md and the generic adapter id autoforge-config are unchanged, because renaming files would orphan existing copies."
+        ],
+        "scope": [
+          "agents"
+        ],
+        "keywords": [
+          "markers"
+        ],
+        "relatedWork": [
+          "issue.migrate-installed-agent-hooks-and-managed-block-markers-to-priozar"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T03:43:53.734Z",
+        "updatedAt": "2026-12-12T03:43:53.734Z"
       }
     ]
   }

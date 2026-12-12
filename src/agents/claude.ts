@@ -30,8 +30,10 @@ import {
   type ManagedInstructionBlock,
 } from "./instructions.js";
 
-const START_MARKER = "<!-- autoforge:claude:start -->";
-const END_MARKER = "<!-- autoforge:claude:end -->";
+const START_MARKER = "<!-- priozar:claude:start -->";
+const LEGACY_START_MARKER = "<!-- autoforge:claude:start -->";
+const END_MARKER = "<!-- priozar:claude:end -->";
+const LEGACY_END_MARKER = "<!-- autoforge:claude:end -->";
 const INSTRUCTIONS_PATH = "CLAUDE.md";
 const MANAGED_BLOCK = `${START_MARKER}
 ## Priozar Context
@@ -42,6 +44,9 @@ const INSTRUCTION_BLOCK: ManagedInstructionBlock = {
   fileName: INSTRUCTIONS_PATH,
   startMarker: START_MARKER,
   endMarker: END_MARKER,
+  legacyMarkers: [
+    { startMarker: LEGACY_START_MARKER, endMarker: LEGACY_END_MARKER },
+  ],
   content: MANAGED_BLOCK,
 };
 

@@ -51,7 +51,7 @@ describe("Codex agent adapter", () => {
     });
     const instructions = await readFile(instructionsPath, "utf8");
     expect(instructions).toContain("- Preserve this rule.");
-    expect(instructions.match(/autoforge:codex:start/g)).toHaveLength(1);
+    expect(instructions.match(/priozar:codex:start/g)).toHaveLength(1);
   });
 
   it("delivers context through repository instructions and wins fallback resolution", async () => {

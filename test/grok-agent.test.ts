@@ -55,8 +55,8 @@ describe("Grok Build agent adapter", () => {
     });
     const instructions = await readFile(instructionsPath, "utf8");
     expect(instructions).toContain("Keep this section.");
-    expect(instructions.match(/autoforge:codex:start/g)).toHaveLength(1);
-    expect(instructions.match(/autoforge:grok:start/g)).toHaveLength(1);
+    expect(instructions.match(/priozar:codex:start/g)).toHaveLength(1);
+    expect(instructions.match(/priozar:grok:start/g)).toHaveLength(1);
     expect(
       instructions.match(/\.autoforge\/context\/current\.md/g),
     ).toHaveLength(2);

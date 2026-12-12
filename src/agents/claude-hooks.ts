@@ -3,7 +3,9 @@ import type { AgentAdapterContext } from "./adapter.js";
 import { readOptionalText, resolveAgentPath } from "./instructions.js";
 
 export const CLAUDE_SETTINGS_PATH = ".claude/settings.json";
-export const CLAUDE_GUARDRAIL_COMMAND = "autoforge check --hook claude";
+export const CLAUDE_GUARDRAIL_COMMAND = "priozar check --hook claude";
+/** The command earlier AutoForge releases installed; recognised and replaced. */
+export const LEGACY_CLAUDE_GUARDRAIL_COMMAND = "autoforge check --hook claude";
 
 const MANAGED_HOOK = {
   matcher: "Edit|Write|NotebookEdit",
@@ -58,6 +60,15 @@ function isManagedHandler(value: unknown): boolean {
   return (
     isRecord(value) &&
     value.type === "command" &&
+    (value.command === CLAUDE_GUARDRAIL_COMMAND ||
+      value.command === LEGACY_CLAUDE_GUARDRAIL_COMMAND)
+  );
+}
+
+function isCurrentHandler(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    value.type === "command" &&
     value.command === CLAUDE_GUARDRAIL_COMMAND
   );
 }
@@ -74,7 +85,7 @@ function configured(settings: Record<string, unknown>): boolean {
         isRecord(group) &&
         group.matcher === MANAGED_HOOK.matcher &&
         Array.isArray(group.hooks) &&
-        group.hooks.some(isManagedHandler),
+        group.hooks.some(isCurrentHandler),
     )
   );
 }

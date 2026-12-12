@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 554,
-  "updatedAt": "2026-12-12T03:38:20.696Z",
+  "revision": 556,
+  "updatedAt": "2026-12-12T03:43:54.243Z",
   "data": {
     "features": [
       {
@@ -3618,10 +3618,10 @@
       {
         "name": "Migrate installed agent hooks and managed-block markers to priozar",
         "description": "The Claude hook command (autoforge check --hook claude) and the managed-block markers (autoforge:gemini:start/end, autoforge:antigravity:*) were deliberately left unchanged because existing user files are matched by exact string. Teach the adapters to recognise both forms and rewrite them to the priozar form on the next setup.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-11-22T18:58:36.732Z",
-        "updatedAt": "2026-11-22T18:58:36.732Z",
+        "updatedAt": "2026-12-12T03:43:54.135Z",
         "id": "issue.migrate-installed-agent-hooks-and-managed-block-markers-to-priozar",
         "scope": {
           "include": [

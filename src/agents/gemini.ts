@@ -30,25 +30,37 @@ const GEMINI_INSTRUCTIONS_PATH = "GEMINI.md";
 const ANTIGRAVITY_RULE_PATH = ".agents/rules/autoforge.md";
 const GEMINI_BLOCK: ManagedInstructionBlock = {
   fileName: GEMINI_INSTRUCTIONS_PATH,
-  startMarker: "<!-- autoforge:gemini:start -->",
-  endMarker: "<!-- autoforge:gemini:end -->",
-  content: `<!-- autoforge:gemini:start -->
+  startMarker: "<!-- priozar:gemini:start -->",
+  endMarker: "<!-- priozar:gemini:end -->",
+  legacyMarkers: [
+    {
+      startMarker: "<!-- autoforge:gemini:start -->",
+      endMarker: "<!-- autoforge:gemini:end -->",
+    },
+  ],
+  content: `<!-- priozar:gemini:start -->
 ## Priozar Context
 
 @./${CANONICAL_AGENT_CONTEXT_PATH}
 
 Before edits, run \`priozar check --path <file> --agent gemini\` and follow advisory diagnostics.
-<!-- autoforge:gemini:end -->`,
+<!-- priozar:gemini:end -->`,
 };
 const ANTIGRAVITY_BLOCK: ManagedInstructionBlock = {
   fileName: ANTIGRAVITY_RULE_PATH,
-  startMarker: "<!-- autoforge:antigravity:start -->",
-  endMarker: "<!-- autoforge:antigravity:end -->",
-  content: `<!-- autoforge:antigravity:start -->
+  startMarker: "<!-- priozar:antigravity:start -->",
+  endMarker: "<!-- priozar:antigravity:end -->",
+  legacyMarkers: [
+    {
+      startMarker: "<!-- autoforge:antigravity:start -->",
+      endMarker: "<!-- autoforge:antigravity:end -->",
+    },
+  ],
+  content: `<!-- priozar:antigravity:start -->
 ## Priozar Context
 
 Before starting implementation, read \`${CANONICAL_AGENT_CONTEXT_PATH}\` when it exists and follow its active work, doctrine, decision, scope, and validation guidance. Run \`priozar check --agent gemini\` before implementation and \`priozar check --path <file> --agent gemini\` before edits.
-<!-- autoforge:antigravity:end -->`,
+<!-- priozar:antigravity:end -->`,
 };
 
 interface InstructionState {

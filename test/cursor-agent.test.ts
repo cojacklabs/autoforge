@@ -56,7 +56,7 @@ describe("Cursor agent adapter", () => {
     const rule = await readFile(rulePath, "utf8");
     expect(rule).toContain("Keep this section.");
     expect(rule).toContain("@.autoforge/context/current.md");
-    expect(rule.match(/autoforge:cursor:start/g)).toHaveLength(1);
+    expect(rule.match(/priozar:cursor:start/g)).toHaveLength(1);
   });
 
   it("delivers shared context and wins fallback resolution", async () => {
