@@ -1,18 +1,18 @@
-# AutoForge Agent CLI
+# Priozar Agent CLI
 
 `@cojacklabs/priozar-agent` is the experimental, local-first interactive
-Agent for AutoForge. It is a separate application from deterministic AutoForge
+Agent for Priozar. It is a separate application from deterministic Priozar
 Core and consumes project operations through `@cojacklabs/priozar-sdk`.
 
 ## Experimental workflow
 
-The direct `autoforge-agent` entry point:
+The direct `priozar-agent` entry point:
 
-1. requires an attached project with active AutoForge work;
+1. requires an attached project with active Priozar work;
 2. loads canonical project context through the SDK compatibility adapter;
 3. asks only material clarification questions;
 4. renders a bounded edit plan and waits for explicit human approval;
-5. preflights every proposed path through AutoForge guardrails before writing;
+5. preflights every proposed path through Priozar guardrails before writing;
 6. applies project-contained atomic writes, runs the configured validation
    gate, streams a completion summary, and persists a protocol-v1 handoff.
 
@@ -27,10 +27,10 @@ For this first experiment, OpenAI is the single supported provider and
 operating-system credential store:
 
 ```bash
-autoforge-agent credentials set openai
-autoforge-agent credentials status openai
-autoforge-agent "Describe the change"
-autoforge-agent credentials delete openai
+priozar-agent credentials set openai
+priozar-agent credentials status openai
+priozar-agent "Describe the change"
+priozar-agent credentials delete openai
 ```
 
 Secret entry uses a hidden TTY prompt. The Agent does not accept the key as a
@@ -39,8 +39,8 @@ Windows uses Credential Manager, and Linux uses Secret Service through the
 native keyring binding; the user's keyring must be available and unlocked.
 
 `PRIOZAR_OPENAI_MODEL` (or the deprecated `AUTOFORGE_OPENAI_MODEL`) may override the non-secret model ID. Do not write
-credentials to the repository, `.env`, or `.autoforge/`. This application
-requires a TTY and does not require an AutoForge account.
+credentials to the repository, `.env`, or `.priozar/`. This application
+requires a TTY and does not require an Priozar account.
 
 The current local gateway is a transitional SDK adapter over Core's structured
 status and validation commands. Moving that adapter directly onto exported

@@ -1,6 +1,12 @@
 {
   "name": "@cojacklabs/priozar-protocol",
   "version": "0.2.0",
+  "description": "Versioned Priozar contracts, capabilities, launch negotiation and handoffs.",
+  "keywords": [
+    "priozar",
+    "protocol",
+    "ai-agents"
+  ],
   "type": "module",
   "license": "MIT",
   "sideEffects": false,

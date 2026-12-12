@@ -1,6 +1,16 @@
 {
   "name": "@cojacklabs/priozar",
   "version": "0.26.0",
+  "description": "Priozar: persistent project intelligence, governance and orchestration for AI-assisted software development (formerly AutoForge).",
+  "keywords": [
+    "priozar",
+    "autoforge",
+    "ai-agents",
+    "project-memory",
+    "governance",
+    "orchestration",
+    "cli"
+  ],
   "packageManager": "pnpm@11.22.0",
   "type": "module",
   "private": false,

@@ -30,7 +30,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Check source imports and AutoForge dependency policy
+      - name: Check source imports and Priozar dependency policy
         run: node packages/config/src/check-boundaries.mjs
 
       - name: Validate affected packages

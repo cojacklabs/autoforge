@@ -27,7 +27,7 @@ and prompt-to-product experiences are outside this framework's scope.
 > Always begin with `priozar version` and use explicit Core subcommands in
 > automation.
 
-## What v0.25 Provides
+## What v0.26 Provides
 
 | Layer    | Package                        | Responsibility                                                                               |
 | -------- | ------------------------------ | -------------------------------------------------------------------------------------------- |
@@ -70,8 +70,10 @@ npx priozar init
 npx priozar doctor
 ```
 
-Upgrading from v0.24? Read the
-[v0.25 migration guide](docs/planning/0.25/MIGRATION_GUIDE.md).
+Upgrading from AutoForge? Read the
+[Priozar Brand Migration Guide](docs/PRIOZAR_BRAND_MIGRATION_GUIDE.md). Coming
+from v0.24? The [v0.25 migration guide](docs/planning/0.25/MIGRATION_GUIDE.md)
+still applies first.
 
 ## The Continuous Priozar Loop
 
@@ -224,7 +226,7 @@ See [Local Provider Credentials](docs/LOCAL_PROVIDER_CREDENTIALS.md).
 ## Documentation Map
 
 Start with [docs/README.md](docs/README.md). It identifies current operational
-guides, v0.25 release material, specialist references, and historical documents.
+guides, v0.25 and v0.26 release material, specialist references, and historical documents.
 The authoritative product boundary is the
 [Priozar Framework North-Star](docs/planning/0.26/PRIOZAR_FRAMEWORK_NORTH_STAR.md).
 The installed command remains the final authority for syntax:
@@ -247,6 +249,7 @@ pnpm release:status
 
 The completed release sequence, validation evidence, known exclusions, and
 follow-up work are documented in
-[v0.25 Release Readiness](docs/planning/0.25/RELEASE_READINESS.md).
+[v0.25 Release Readiness](docs/planning/0.25/RELEASE_READINESS.md) and the
+[Priozar Release Checklist](docs/PRIOZAR_RELEASE_CHECKLIST.md) for v0.26.0.
 
 Released under the [MIT License](LICENSE).

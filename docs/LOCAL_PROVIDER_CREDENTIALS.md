@@ -15,7 +15,7 @@ project truth.
 The native keyring entry uses service
 `com.cojacklabs.autoforge-agent` and account `provider.openai.api-key`.
 No secret, encrypted secret blob, credential-store path, or raw provider
-conversation is written under the project, `.autoforge/`, logs, fixtures, or
+conversation is written under the project, `.priozar/`, logs, fixtures, or
 handoffs.
 
 ## Commands

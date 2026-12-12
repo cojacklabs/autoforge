@@ -16,15 +16,15 @@ or message fields are rejected instead of silently retained.
 
 ## Tracked and ignored state
 
-| State                             | Location                                                     | Git policy                             |
-| --------------------------------- | ------------------------------------------------------------ | -------------------------------------- |
-| Canonical cross-agent handoffs    | `.autoforge/handoffs/*.json`                                 | Tracked                                |
-| Durable project knowledge         | Existing canonical Priozar stores                            | Tracked according to repository policy |
-| Context packets                   | `.autoforge/context/`                                        | Ignored; reproducible                  |
-| Sessions and orchestration leases | `.autoforge/state/session.json`, `.autoforge/orchestration/` | Ignored; runtime state                 |
-| Raw transcripts                   | `.autoforge/transcripts/`                                    | Ignored; disabled by default           |
-| Provider caches and logs          | `.autoforge/provider-cache/`, `.autoforge/provider-logs/`    | Ignored                                |
-| Credentials                       | `.autoforge/credentials/`                                    | Ignored; use OS credential storage     |
+| State                             | Location                                                 | Git policy                             |
+| --------------------------------- | -------------------------------------------------------- | -------------------------------------- |
+| Canonical cross-agent handoffs    | `.priozar/handoffs/*.json`                               | Tracked                                |
+| Durable project knowledge         | Existing canonical Priozar stores                        | Tracked according to repository policy |
+| Context packets                   | `.priozar/context/`                                      | Ignored; reproducible                  |
+| Sessions and orchestration leases | `.priozar/state/session.json`, `.priozar/orchestration/` | Ignored; runtime state                 |
+| Raw transcripts                   | `.priozar/transcripts/`                                  | Ignored; disabled by default           |
+| Provider caches and logs          | `.priozar/provider-cache/`, `.priozar/provider-logs/`    | Ignored                                |
+| Credentials                       | `.priozar/credentials/`                                  | Ignored; use OS credential storage     |
 
 Machine-specific project roots and provider secrets are not handoff fields.
 Changed files must be relative to the canonical project root.

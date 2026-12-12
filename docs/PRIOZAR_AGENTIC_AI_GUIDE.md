@@ -9,7 +9,7 @@ Review these sources in order:
 
 1. Repository `AGENTS.md` files, from the repository root toward the active file.
 2. `README.md` and the Priozar documentation in `docs/`.
-3. Project-local `.autoforge/agent-contract.json`, when present.
+3. Project-local `.priozar/agent-contract.json`, when present.
 4. `priozar --project "$PWD" doctor` for installation and project health.
 5. `priozar --project "$PWD" recap` for active work and handoffs.
 6. `priozar --project "$PWD" context --explain` for the scoped execution packet when active work exists.
@@ -53,7 +53,7 @@ Do not immediately translate a long prompt into code. First:
 2. Extract the objective, requirements, assumptions, unknowns, constraints, and acceptance criteria.
 3. Run `priozar --project "$PWD" intent assess <intent.json> --kind <work-kind>`.
 4. Follow the recommended workflow stages.
-5. When `.autoforge/orchestration/state.json` exists, run
+5. When `.priozar/orchestration/state.json` exists, run
    `priozar --project "$PWD" orchestrate status` and claim only work reported
    by `priozar --project "$PWD" orchestrate ready`.
 6. After claiming, inspect `orchestrate explain <work-id>` and stop when its
@@ -68,7 +68,7 @@ Do not immediately translate a long prompt into code. First:
 ## Initialization
 
 For a new persistent project, run `priozar attach "$PWD"` only when
-`.autoforge/` does not already exist. This initializes the Git repository root
+`.priozar/` does not already exist. This initializes the Git repository root
 and registers it globally. Use `priozar init` only for a deliberately
 local-only environment. Then generate and validate the contract:
 
@@ -77,7 +77,7 @@ priozar --project "$PWD" contract generate <agent-id>
 priozar --project "$PWD" contract validate
 ```
 
-Never delete or replace existing `.autoforge/` state without explicit approval.
+Never delete or replace existing `.priozar/` state without explicit approval.
 
 When no work is active, assess or create scoped work before editing. When work
 is active, do not broaden its include/exclude patterns without explicit human
@@ -207,7 +207,7 @@ changing or removing something you suspect other artifacts depend on.
 Priozar tracks a machine-wide registry of every project it manages.
 Always run `priozar attach "$PWD"` (not bare `init`) when onboarding a
 new project, so it registers in the global workspace and appears in
-`priozar projects list` — `init` alone only creates local `.autoforge/`
+`priozar projects list` — `init` alone only creates local `.priozar/`
 state. Use `projects relocate` after moving a project's directory, and
 `projects list` to discover other Priozar-managed projects on the same
 machine.
@@ -215,6 +215,6 @@ machine.
 ## Remote and Local Documentation
 
 The canonical documentation is available in the repository GitHub source and
-the installed package. After initialization, the project-local `.autoforge/`
+the installed package. After initialization, the project-local `.priozar/`
 state is authoritative for that project's work, decisions, contracts,
 workflows, and context. Do not substitute global or unrelated project memory.

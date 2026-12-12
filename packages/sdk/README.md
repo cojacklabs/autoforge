@@ -1,7 +1,7 @@
-# AutoForge SDK
+# Priozar SDK
 
 `@cojacklabs/priozar-sdk` is the supported programmatic facade between
-AutoForge consumers and the deterministic Core and Protocol packages.
+Priozar consumers and the deterministic Core and Protocol packages.
 
 The SDK returns protocol-versioned structured values. Project state effects are
 provided through injected operations, so the SDK does not own terminal output,
@@ -22,7 +22,7 @@ The SDK exposes protocol-wrapped operations for:
 The `handoffs` operation accepts the protocol's typed
 `CreateAgentHandoffInput`; raw transcript and message fields are not part of
 that input. Canonical local adapters persist validated handoffs beneath
-`.autoforge/handoffs/`.
+`.priozar/handoffs/`.
 
 Every successful operation returns:
 
@@ -34,13 +34,13 @@ interface SdkResponse<T> {
 ```
 
 Effects are injected when the SDK is created. This allows the local CLI,
-third-party agents, and the first-party AutoForge Agent to use the same API
+third-party agents, and the first-party Priozar Agent to use the same API
 without giving the SDK ownership of project storage or terminal output.
 
 ```ts
-import { createAutoForgeSdk } from "@cojacklabs/priozar-sdk";
+import { createPriozarSdk } from "@cojacklabs/priozar-sdk";
 
-const sdk = createAutoForgeSdk({ operations });
+const sdk = createPriozarSdk({ operations });
 const status = await sdk.status();
 const context = await sdk.context({ explain: true });
 ```

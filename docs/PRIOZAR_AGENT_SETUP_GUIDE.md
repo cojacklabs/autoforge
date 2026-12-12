@@ -104,7 +104,7 @@ Raw transcripts and provider messages are not the handoff contract.
 
 Agents must not silently:
 
-- replace or delete `.autoforge/` project memory;
+- replace or delete `.priozar/` (or legacy `.autoforge/`) project memory;
 - broaden active file scope;
 - edit generated context or orchestration lease state as source material;
 - store API keys in project files;

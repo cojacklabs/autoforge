@@ -1,6 +1,12 @@
 {
   "name": "@cojacklabs/priozar-sdk",
   "version": "0.2.0",
+  "description": "Supported programmatic facade over Priozar Core with injected filesystem, Git, clock and storage effects.",
+  "keywords": [
+    "priozar",
+    "sdk",
+    "ai-agents"
+  ],
   "type": "module",
   "license": "MIT",
   "sideEffects": false,

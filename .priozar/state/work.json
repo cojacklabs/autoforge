@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 578,
-  "updatedAt": "2026-12-12T04:31:55.043Z",
+  "revision": 581,
+  "updatedAt": "2026-12-12T04:48:16.111Z",
   "data": {
     "features": [
       {
@@ -2534,6 +2534,30 @@
             "packages/*/CHANGELOG.md",
             "docs/PRIOZAR_AGENT_SETUP_GUIDE.md",
             "docs/PRIOZAR_RELEASE_CHECKLIST.md"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Make the repository documents and metadata say Priozar v0.26.0",
+        "description": "Before tagging 0.26.0: README and docs headings still say v0.25, package READMEs and the SDK example use AutoForge names, guides still describe .autoforge as the default state directory, public packages have no description or keywords, and one CI step name says AutoForge. Update them, note the historical AUTOFORGE_* docs, and leave history, credentials service strings and repo URLs that depend on the human rename untouched.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T04:44:58.604Z",
+        "updatedAt": "2026-12-12T04:48:15.971Z",
+        "id": "task.make-the-repository-documents-and-metadata-say-priozar-v0-26-0",
+        "phaseId": "phase.external-release-preparation",
+        "scope": {
+          "include": [
+            "README.md",
+            "CONTRIBUTING.md",
+            "docs/*.md",
+            "apps/*/README.md",
+            "packages/*/README.md",
+            "package.json",
+            "packages/*/package.json",
+            ".github/workflows/ci.yml",
+            "docs/planning/0.26/**"
           ],
           "exclude": []
         }

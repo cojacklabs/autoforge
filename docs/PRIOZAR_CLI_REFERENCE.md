@@ -207,7 +207,7 @@ pinning, release impact, downstream unlocks, risk, explicit priority, and age.
 
 Write claims receive exclusive scope leases and isolated Git worktrees.
 Read-only claims do not block writers. Assignment packets and handoffs persist
-under `.autoforge/orchestration/` and are generated runtime state rather than
+under `.priozar/orchestration/` and are generated runtime state rather than
 source documentation.
 
 Claims require a matching canonical task or issue. Their assignment packets
@@ -221,7 +221,7 @@ validation requirements derive from configured project quality gates.
 
 Workflow-stage and orchestration handoff commands retain their existing
 contracts. Provider-neutral cross-agent continuity uses the supported SDK
-handoff contract and canonical `.autoforge/handoffs/*.json` records; see
+handoff contract and canonical `.priozar/handoffs/*.json` records; see
 [`CROSS_AGENT_HANDOFFS.md`](./CROSS_AGENT_HANDOFFS.md). Raw transcripts are not
 part of that contract and remain disabled by default.
 
@@ -303,7 +303,7 @@ results remain visible after that baseline. Skipped checks do not erase an
 earlier pass or failure, advisory evidence remains historical and nonblocking,
 and timestamp ties resolve by evidence ID for deterministic output.
 
-Bootstrap approvals update `.autoforge/bootstrap/manifest.json` atomically and
+Bootstrap approvals update `.priozar/bootstrap/manifest.json` atomically and
 record approval time and evidence. Completed workflow IDs are accepted as
 evidence; active workflow runs are rejected.
 

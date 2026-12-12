@@ -45,6 +45,12 @@ Do not use raw conversational transcripts as the source of truth. Persist the
 decisions, active work, changed files, validation, risks, open questions, and
 next action that another participant needs.
 
+## v0.26 Release
+
+- [Priozar Release Checklist](PRIOZAR_RELEASE_CHECKLIST.md)
+- [Priozar Brand Migration Guide](PRIOZAR_BRAND_MIGRATION_GUIDE.md)
+- [Changelog](../CHANGELOG.md)
+
 ## v0.25 Architecture and Release
 
 - [Platform Migration Plan](planning/0.25/PLATFORM_MIGRATION_PLAN.md)
@@ -93,3 +99,7 @@ of `docs/dev/` preserve prior implementation history. They may mention commands
 or architecture that no longer exist. Treat them as historical evidence unless
 a current guide links to them explicitly; never copy command syntax from them
 without confirming it through `priozar help` or the current CLI reference.
+
+The root-level `docs/AUTOFORGE_*.md`, `ORCHESTRATOR_CONTEXT.md` and
+`PROMPT_HANDBOOK.md` are v0.3-era design records written before the rename to
+Priozar. They keep their original names and wording as history.

@@ -50,7 +50,7 @@ priozar bootstrap gates
 Evidence may be a completed workflow ID or a project-contained artifact path.
 Workflow evidence is rejected until the run is completed. Approvals record
 `approvedAt` and the normalized evidence path in
-`.autoforge/bootstrap/manifest.json`.
+`.priozar/bootstrap/manifest.json`.
 
 Repeat the same production-and-approval flow for `design`, `data`, and
 `security`. `bootstrap gates` becomes ready only when all four gated artifacts

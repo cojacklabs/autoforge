@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 201,
-  "updatedAt": "2026-12-12T04:31:54.395Z",
+  "revision": 202,
+  "updatedAt": "2026-12-12T04:48:15.463Z",
   "data": {
     "decisions": [
       {
@@ -4929,6 +4929,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T04:31:54.361Z",
         "updatedAt": "2026-12-12T04:31:54.361Z"
+      },
+      {
+        "id": "decision.repository-documents-and-package-metadata-now-present-the-project-as-priozar-v0",
+        "statement": "Repository documents and package metadata now present the project as Priozar v0.26.0",
+        "reasoning": "README, package READMEs, the agent CLI README, the SDK example, guides and CI wording still used AutoForge names or v0.25 headings. Updated them, added descriptions and keywords to the four public package manifests, and noted that the root AUTOFORGE_* design docs are pre-rename history. Left alone on purpose: historical planning docs, the credentials service string, repository URLs that depend on the human GitHub rename, and the deprecated aliases that are documented as such.",
+        "consequences": [
+          "Metadata ships inside the 0.2.0 and 0.26.0 versions already set, so no extra changeset or bump is needed. release:status passes once main contains these commits."
+        ],
+        "scope": [
+          "docs"
+        ],
+        "keywords": [
+          "rename"
+        ],
+        "relatedWork": [
+          "task.make-the-repository-documents-and-metadata-say-priozar-v0-26-0"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T04:48:15.430Z",
+        "updatedAt": "2026-12-12T04:48:15.430Z"
       }
     ]
   }
