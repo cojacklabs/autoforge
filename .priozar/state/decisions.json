@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 192,
-  "updatedAt": "2026-12-11T03:21:46.166Z",
+  "revision": 194,
+  "updatedAt": "2026-12-12T03:35:29.661Z",
   "data": {
     "decisions": [
       {
@@ -4731,6 +4731,50 @@
         "kind": "architecture",
         "createdAt": "2026-12-11T03:21:46.124Z",
         "updatedAt": "2026-12-11T03:21:46.124Z"
+      },
+      {
+        "id": "decision.scope-patterns-treat-autoforge-and-priozar-as-the-same-leading-state-directory",
+        "statement": "Scope patterns treat .autoforge and .priozar as the same leading state directory",
+        "reasoning": "matchesRepositoryPattern compared literally, so include globs written for .autoforge/** rejected .priozar paths after migration. Folding a whole leading segment on both pattern and path in the central matcher fixes guardrail scope and gate scope together, without rewriting every work item. Look-alike names such as .priozar-notes and nested src/.priozar stay distinct.",
+        "consequences": [
+          "Existing work items keep working on migrated and unmigrated projects. A pattern for either name also matches the other directory during the compatibility window."
+        ],
+        "scope": [
+          "guardrails"
+        ],
+        "keywords": [
+          "scope"
+        ],
+        "relatedWork": [
+          "task.treat-autoforge-and-priozar-as-one-state-directory-in-scope-patterns"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "bugfix",
+        "createdAt": "2026-12-12T03:35:28.228Z",
+        "updatedAt": "2026-12-12T03:35:28.228Z"
+      },
+      {
+        "id": "decision.closed-the-scope-glob-issue-through-the-central-matcher-fix",
+        "statement": "Closed the scope-glob issue through the central matcher fix",
+        "reasoning": "The sibling task fixed matchesRepositoryPattern, which the guardrail and gate both use; test/scope-patterns.test.ts covers both directions.",
+        "consequences": [
+          "No change to migrate brand was needed, so work items are not rewritten."
+        ],
+        "scope": [
+          "guardrails"
+        ],
+        "keywords": [
+          "scope"
+        ],
+        "relatedWork": [
+          "issue.work-scope-globs-for-autoforge-do-not-match-a-migrated-priozar-directory"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "bugfix",
+        "createdAt": "2026-12-12T03:35:29.634Z",
+        "updatedAt": "2026-12-12T03:35:29.634Z"
       }
     ]
   }

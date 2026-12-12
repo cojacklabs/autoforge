@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 545,
-  "updatedAt": "2026-11-23T01:44:40.281Z",
+  "revision": 552,
+  "updatedAt": "2026-12-12T03:35:30.105Z",
   "data": {
     "features": [
       {
@@ -2440,6 +2440,23 @@
           ],
           "exclude": []
         }
+      },
+      {
+        "name": "Treat .autoforge and .priozar as one state directory in scope patterns",
+        "description": "matchesRepositoryPattern compares literally, so include globs written for .autoforge/** reject .priozar paths after migration. Canonicalize a leading .autoforge/.priozar segment on both pattern and path inside the central matcher, which also covers gate scope. Add tests, including a look at context selection globs.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T03:32:39.369Z",
+        "updatedAt": "2026-12-12T03:35:28.604Z",
+        "id": "task.treat-autoforge-and-priozar-as-one-state-directory-in-scope-patterns",
+        "phaseId": "phase.repository-state-migration",
+        "scope": {
+          "include": [
+            "src/core/patterns.ts",
+            "test/**"
+          ],
+          "exclude": []
+        }
       }
     ],
     "issues": [
@@ -3650,10 +3667,10 @@
       {
         "name": "Work scope globs for .autoforge do not match a migrated .priozar directory",
         "description": "The North Star task includes .autoforge/artifacts/**, and after the migration check --path .priozar/artifacts/registry.json reports it outside active work scope. Scope matching should apply mapLegacyStatePath, or existing work items should be rewritten by migrate brand.",
-        "status": "planned",
+        "status": "completed",
         "pauseReason": null,
         "createdAt": "2026-11-23T01:44:39.232Z",
-        "updatedAt": "2026-11-23T01:44:39.232Z",
+        "updatedAt": "2026-12-12T03:35:29.992Z",
         "id": "issue.work-scope-globs-for-autoforge-do-not-match-a-migrated-priozar-directory",
         "scope": {
           "include": [

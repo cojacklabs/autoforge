@@ -1,4 +1,5 @@
 import { normalizeProjectRelativePath } from "./paths.js";
+import { FRAMEWORK_IDENTITY } from "./vocabularies.js";
 
 function globExpression(pattern: string): RegExp {
   let expression = "^";
@@ -23,11 +24,28 @@ function globExpression(pattern: string): RegExp {
   return new RegExp(`${expression}$`);
 }
 
+/**
+ * During the AutoForge to Priozar compatibility window a work item's scope may
+ * name either state directory while the project uses the other. Both names are
+ * folded to one form so `.autoforge/**` still governs a migrated `.priozar/`
+ * tree. Only a whole leading segment is folded; look-alike or nested names are
+ * left alone.
+ */
+function canonicalStatePath(relativePath: string): string {
+  const legacy = FRAMEWORK_IDENTITY.current.stateDirectory;
+  const canonical = FRAMEWORK_IDENTITY.successor.stateDirectory;
+  return relativePath === legacy || relativePath.startsWith(`${legacy}/`)
+    ? `${canonical}${relativePath.slice(legacy.length)}`
+    : relativePath;
+}
+
 export function matchesRepositoryPattern(
   candidatePath: string,
   pattern: string,
 ): boolean {
   const normalizedPath = normalizeProjectRelativePath(candidatePath);
   const normalizedPattern = normalizeProjectRelativePath(pattern);
-  return globExpression(normalizedPattern).test(normalizedPath);
+  return globExpression(canonicalStatePath(normalizedPattern)).test(
+    canonicalStatePath(normalizedPath),
+  );
 }
