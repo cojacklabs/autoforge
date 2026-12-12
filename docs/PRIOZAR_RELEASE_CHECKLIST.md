@@ -52,11 +52,14 @@ history, so this signals the visible rename without a 1.0 promise.
 | `@cojacklabs/priozar-sdk`      | 0.1.1  | 0.2.0   |
 | `@cojacklabs/priozar`          | 0.25.3 | 0.26.0  |
 
-- [ ] Run `pnpm release:version`. The reviewed changeset
-      (`.changeset/rename-autoforge-to-priozar.md`) bumps Protocol, Core and SDK.
-- [ ] Bump the root `@cojacklabs/priozar` package to `0.26.0` by hand in
-      `package.json`. It is not a pnpm workspace member, so Changesets cannot
-      version it. Then re-run the full gate.
+- [x] `pnpm release:version` applied the reviewed changeset: Protocol, Core and
+      SDK are at 0.2.0 with generated package changelogs.
+- [x] The root `@cojacklabs/priozar` package is at `0.26.0`, bumped by hand
+      because it is not a pnpm workspace member. Its internal ranges and the
+      SDK and Core ranges now require `^0.2.0` (Changesets left them at
+      `^0.1.x`, which would not accept 0.2.0), and the lockfile is updated.
+- [ ] At tag time, replace "Unreleased" in the `## [0.26.0]` heading of
+      `CHANGELOG.md` with the release date, and re-run the full gate.
 - [ ] Tag the release with the same version as the root `package.json`;
       `deploy.yml` fails when they differ.
 
@@ -118,8 +121,9 @@ history, so this signals the visible rename without a 1.0 promise.
       (`task.migrate-registered-projects-to-priozar`).
 - [ ] Open the follow-up for installed agent hooks and managed-block markers
       (`issue.migrate-installed-agent-hooks-and-managed-block-markers-to-priozar`).
-- [ ] Rename `docs/planning/0.26/AUTOFORGE_FRAMEWORK_NORTH_STAR.md` after its
-      artifact is approved and superseded.
+- [x] Rename `docs/planning/0.26/AUTOFORGE_FRAMEWORK_NORTH_STAR.md` after its
+      artifact is approved and superseded (done; approve the new
+      `artifact.priozar-framework-north-star` draft).
 - [ ] Announce the compatibility window, and later its end date.
 
 ## Rollback

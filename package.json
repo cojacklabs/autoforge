@@ -1,6 +1,6 @@
 {
   "name": "@cojacklabs/priozar",
-  "version": "0.25.3",
+  "version": "0.26.0",
   "packageManager": "pnpm@11.22.0",
   "type": "module",
   "private": false,
@@ -45,9 +45,9 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@cojacklabs/priozar-core": "^0.1.1",
-    "@cojacklabs/priozar-protocol": "^0.1.0",
-    "@cojacklabs/priozar-sdk": "^0.1.1",
+    "@cojacklabs/priozar-core": "^0.2.0",
+    "@cojacklabs/priozar-protocol": "^0.2.0",
+    "@cojacklabs/priozar-sdk": "^0.2.0",
     "yaml": "^2.9.0",
     "zod": "^4.4.3"
   },

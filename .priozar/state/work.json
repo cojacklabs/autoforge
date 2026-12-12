@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 556,
-  "updatedAt": "2026-12-12T03:43:54.243Z",
+  "revision": 559,
+  "updatedAt": "2026-12-12T03:48:03.743Z",
   "data": {
     "features": [
       {
@@ -2454,6 +2454,30 @@
           "include": [
             "src/core/patterns.ts",
             "test/**"
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "name": "Apply the 0.26.0 release versions and changelog",
+        "description": "Apply the reviewed changeset (protocol, core, sdk to 0.2.0), bump the root Core CLI to 0.26.0 by hand with its internal dependency ranges, update the lockfile, write the CHANGELOG.md entry, and tick the North Star rename in the release checklist. Do not tag or publish.",
+        "status": "completed",
+        "pauseReason": null,
+        "createdAt": "2026-12-12T03:44:45.035Z",
+        "updatedAt": "2026-12-12T03:48:03.637Z",
+        "id": "task.apply-the-0-26-0-release-versions-and-changelog",
+        "phaseId": "phase.external-release-preparation",
+        "scope": {
+          "include": [
+            "package.json",
+            "packages/*/package.json",
+            "packages/*/CHANGELOG.md",
+            "CHANGELOG.md",
+            ".changeset/**",
+            "pnpm-lock.yaml",
+            "docs/PRIOZAR_RELEASE_CHECKLIST.md",
+            "test/**",
+            "packages/*/test/**"
           ],
           "exclude": []
         }

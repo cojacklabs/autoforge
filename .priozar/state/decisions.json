@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 196,
-  "updatedAt": "2026-12-12T03:43:53.759Z",
+  "revision": 197,
+  "updatedAt": "2026-12-12T03:48:03.247Z",
   "data": {
     "decisions": [
       {
@@ -4819,6 +4819,28 @@
         "kind": "feature-note",
         "createdAt": "2026-12-12T03:43:53.734Z",
         "updatedAt": "2026-12-12T03:43:53.734Z"
+      },
+      {
+        "id": "decision.applied-the-0-26-0-release-versions-protocol-core-and-sdk-at-0-2-0-root-cli-at-0",
+        "statement": "Applied the 0.26.0 release versions: protocol, core and sdk at 0.2.0, root CLI at 0.26.0, with changelog entries",
+        "reasoning": "pnpm release:version consumed the changeset. Changesets left internal dependency ranges at ^0.1.x, which do not accept 0.2.0, so I set them to ^0.2.0 in core, sdk and the root and refreshed the lockfile; a frozen install passes. The packed tarballs install in an empty project, imports work, and priozar and autoforge both print 0.26.0. The root CHANGELOG has a 0.26.0 entry dated Unreleased until tagging.",
+        "consequences": [
+          "pnpm release:status now reports no pending changeset, which is expected after versioning; run it after merging to main, where the diff against the base branch is empty. Nothing was tagged or published. The changelog notes that new projects still create .autoforge until the init/attach switch."
+        ],
+        "scope": [
+          "release"
+        ],
+        "keywords": [
+          "versions"
+        ],
+        "relatedWork": [
+          "task.apply-the-0-26-0-release-versions-and-changelog"
+        ],
+        "supersedes": null,
+        "status": "active",
+        "kind": "feature-note",
+        "createdAt": "2026-12-12T03:48:03.222Z",
+        "updatedAt": "2026-12-12T03:48:03.222Z"
       }
     ]
   }
